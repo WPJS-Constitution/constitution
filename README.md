@@ -40,7 +40,8 @@ Every outcome needs topic-level development, consistency review, and the require
 
 ## Repository guide
 
-- [First Topic — BASE index](topics/T01-purpose-role-authority/BASE/index.md)
+- [Preamble — BASE index](topics/T00-preamble/BASE/index.md)
+- [Purpose, Status and Role of the Constitution — BASE index](topics/T01-purpose-role-authority/BASE/index.md)
 - [Intention — BASE index](topics/T05-intention/BASE/index.md)
 - [Authority, Accountability and Independent Review — BASE index](topics/T08-authority-accountability-independent-review/BASE/index.md)
 - [Finances — BASE index](topics/T04-finances/BASE/index.md)
@@ -64,7 +65,7 @@ Each Topic-version folder contains an index and separate clause files with stabl
 
 ## Current status
 
-The seventeen clause-bearing Topics are **Purpose, Status and Role of the Constitution**, **Intention**, **Authority, Accountability and Independent Review**, **Finances**, **Financial Reporting**, **Voting**, **Meetings**, **Policies**, **The Disciplinary Process**, **Remediation**, **Disciplinary**, **Appeals**, **Membership**, **Governance and Operations**, **Safeguarding and Player Welfare**, **External Relationships and Affiliation**, and **Adoption, Amendment and Transition**, in MRI order. No numbered Constitution edition has been assembled, formally approved, or published.
+The eighteen clause-bearing Topics are **Preamble**, **Purpose, Status and Role of the Constitution**, **Intention**, **Authority, Accountability and Independent Review**, **Finances**, **Financial Reporting**, **Voting**, **Meetings**, **Policies**, **The Disciplinary Process**, **Remediation**, **Disciplinary**, **Appeals**, **Membership**, **Governance and Operations**, **Safeguarding and Player Welfare**, **External Relationships and Affiliation**, and **Adoption, Amendment and Transition**, in MRI order. No numbered Constitution edition has been assembled, formally approved, or published.
 
 ## Review and approval
 

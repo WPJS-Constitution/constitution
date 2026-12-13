@@ -4,10 +4,11 @@ The MRI shows the latest recorded snapshot and working status of each agreed Top
 
 The topic map is still being developed. This is therefore an initial register, not a complete list of all Topics.
 
-The current BASE Topic order is T01, T05, T08, T04, T06, T02, T03, T07, T09, T10, T11, T12, T13, T14, T15, T16, and T17. T07 — Policies currently follows T03 in the MRI; its Constitution position may be reconsidered as the Topic map develops.
+The current BASE Topic order is T00, T01, T05, T08, T04, T06, T02, T03, T07, T09, T10, T11, T12, T13, T14, T15, T16, and T17. T07 — Policies currently follows T03 in the MRI; its Constitution position may be reconsidered as the Topic map develops.
 
 | Topic ID | Topic | Latest snapshot | Status | Next step |
 |---|---|---|---|---|
+| T00 | [Preamble](../topics/T00-preamble/BASE/index.md) | BASE | In progress; not closed | Review the proposed Preamble after developing the remaining Topics |
 | T01 | [Purpose, Status and Role of the Constitution](../topics/T01-purpose-role-authority/BASE/index.md) | BASE | In progress; not closed | Refine the clauses and resolve the open points recorded in the Topic index |
 | T05 | [Intention](../topics/T05-intention/BASE/index.md) | BASE | In progress; not closed | Refine the clauses and resolve the open points recorded in the Topic index |
 | T08 | [Authority, Accountability and Independent Review](../topics/T08-authority-accountability-independent-review/BASE/index.md) | BASE | In progress; not closed | Refine the clauses and resolve the open points recorded in the Topic index |
