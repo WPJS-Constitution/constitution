@@ -23,6 +23,6 @@
 - [T18-C14 — Institutional continuity](T18-C14-institutional-continuity.md)
 - [T18-C15 — Accountability](T18-C15-accountability.md)
 
-## Drafting notes
+## Constitutional Rationale
 
-- [Financial and organisational significance of assets](drafting-note-substantive-asset-assessment.md) — T18-C06
+- [Financial and organisational significance of assets](../../../RATIONALE/T18-dissolution-and-succession.md) — T18-C06

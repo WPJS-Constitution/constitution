@@ -1,0 +1,11 @@
+# Constitutional Rationale
+
+Constitutional Rationale preserves the intention, reasoning, design decisions and practical examples behind constitutional provisions. It helps members, office-bearers and those responsible for interpreting and developing the Constitution understand why provisions were drafted as they were.
+
+Use one Markdown document per Topic with material to record. Name it using the Topic ID and directory name, and link to the Topic index and the relevant clause IDs. When incorporating an existing drafting note, preserve its content and update its links so readers can find the maintained record.
+
+Constitutional Rationale is supporting documentation. It does not establish constitutional rules, confer authority or override the Constitution. It sits outside the BASE snapshots and the assembled CCC.
+
+## Topics
+
+- [T18 — Dissolution and Succession](T18-dissolution-and-succession.md)
