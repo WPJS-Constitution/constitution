@@ -58,7 +58,7 @@ Every outcome needs topic-level development, consistency review, and the require
 - [Safeguarding and Player Welfare — BASE index](topics/T15-safeguarding-and-player-welfare/BASE/index.md)
 - [External Relationships and Affiliation — BASE index](topics/T16-external-relationships-and-affiliation/BASE/index.md)
 - [Adoption, Amendment and Transition — BASE index](topics/T17-adoption-amendment-and-transition/BASE/index.md)
-- [Constitutional Rationale](RATIONALE/README.md) — reasoning and practical examples behind constitutional provisions
+- [Constitutional Rationale](rationale/README.md) — reasoning and practical examples behind constitutional provisions
 - [Master Record Index](register/master-record-index.md)
 - [Current Constitution status](versions/current-status.md)
 
