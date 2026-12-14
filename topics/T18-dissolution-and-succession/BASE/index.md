@@ -25,4 +25,4 @@
 
 ## Constitutional Rationale
 
-- [Financial and organisational significance of assets](../../../RATIONALE/T18-dissolution-and-succession.md) — T18-C06
+- [Financial and organisational significance of assets](../../../rationale/T18-dissolution-and-succession.md) — T18-C06
