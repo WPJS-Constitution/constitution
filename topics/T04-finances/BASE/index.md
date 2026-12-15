@@ -2,7 +2,7 @@
 
 **Topic ID:** T04  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -25,7 +25,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T04-C10 — Chair oversight when the Treasurer is removed](T04-C10-chair-oversight.md)
 - [T04-C11 — Fees must be based on a budget](T04-C11-fee-budgets.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - Operations does not require an approved operating budget. Its spending authority is guided by the funds available and the likely costs of continuing its work.
 - The 5% threshold is a trigger for discussion of a proposed payment or commitment, not a fixed rand cap or automatic spending approval or prohibition.
@@ -46,8 +46,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - What safeguards and recovery practices support transferable digital records and multiple-person access.
 - How the Operations function is defined and assigned, given that the Constitution defines functions rather than assuming traditional committee positions.
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

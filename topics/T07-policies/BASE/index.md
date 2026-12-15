@@ -2,7 +2,7 @@
 
 **Topic ID:** T07  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -39,8 +39,8 @@ This BASE records the starting principles for Policies: what they are for, who p
 - Does “accessible to everyone” mean every stakeholder, or unrestricted public access?
 - What details of drafting, governance sign-off, member votes, and renewals must be kept with each Policy record?
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

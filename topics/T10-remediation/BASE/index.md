@@ -2,7 +2,7 @@
 
 **Topic ID:** T10  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposed
 
 ## Origin and intended outcome

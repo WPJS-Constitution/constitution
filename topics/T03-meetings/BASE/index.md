@@ -2,7 +2,7 @@
 
 **Topic ID:** T03  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -34,7 +34,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 
 This Topic applies the project-wide principle [“Governance is not a Thoroughbred; it is a Clydesdale”](../../../design-principles.md): meetings make space for considered discussion; they do not provide a shortcut to a decision.
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - The AGM must take place within 30 days of the financial year end; incomplete annual reporting is not a reason to postpone it.
 - Financial period, minimum financial-reporting requirements, and financial record-keeping belong in a separate Financial Topic. A February year-end remains the working proposal for that Topic.
@@ -53,8 +53,8 @@ This Topic applies the project-wide principle [“Governance is not a Thoroughbr
 - What additional notice, participation, and record-keeping details best support meetings for debate and discussion.
 - How requirements imposed directly by law are distinguished from additional conditions attached to an external relationship, once WPJS's legal form is settled.
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

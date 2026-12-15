@@ -2,7 +2,7 @@
 
 **Topic ID:** T02  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -27,7 +27,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T02-C12 — Abstain is always available](T02-C12-abstain-option.md)
 - [T02-C13 — How abstentions count](T02-C13-abstention-counting.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - A proxy was considered. It is not included because electronic voting allows each member to cast their own vote without attending a meeting.
 - The outcome option with the highest count wins if it leads outright. A strict majority is not required. Abstentions count towards participation and are excluded from the outcome count.
@@ -45,8 +45,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - How to support members who need help accessing the electronic system while preserving their own choice.
 - The exact calculation and display of the live count and the mathematical point at which uncast votes can no longer change the highest-count option.
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

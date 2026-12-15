@@ -2,7 +2,7 @@
 
 **Topic ID:** T05  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -27,12 +27,12 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T05-C12 — Decisions must consider junior development](T05-C12-junior-development.md)
 - [T05-C13 — Give junior players time to reflect](T05-C13-time-to-reflect.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - T05-C02 states what the Constitution establishes: outcomes, responsibilities, and safeguards. T05-C03 explains how to read and apply it as guidance for carrying out WPJS duties, not as a step-by-step operational script.
 - Operations and governance must be performed by separate groups. Later Topics must define the functions and arrangements needed to make this separation work.
 - The Constitution governs WPJS. External guidance may be considered, but does not become part of the Constitution unless WPJS adopts it through its own process and within applicable law.
-- The authoritative text and clause histories are maintained only through the designated version-controlled repository. Other copies may be used for reading or discussion but do not amend the authoritative text.
+- The authoritative text and Clause histories are maintained only through the designated version-controlled repository. Other copies may be used for reading or discussion but do not amend the authoritative text.
 - Deliberate discussion, participation, and discipline support sound decisions; speed alone is not a measure of good governance.
 - Detailed voting and meeting mechanics remain in their respective Topics.
 
@@ -43,8 +43,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - What supporting records, explanations, or evidence must accompany a proposed change to the Constitution?
 - How will version-control and repository access be maintained if the people responsible change?
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

@@ -2,7 +2,7 @@
 
 **Topic ID:** T11  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposed
 
 ## Origin and intended outcome
@@ -26,10 +26,10 @@ Set out when a party may ask for a Disciplinary after Remediation, how the panel
 - [T11-C14 — Give a written ruling with reasons](T11-C14-written-ruling.md)
 - [T11-C15 — Disciplinary panel members serve without a fee](T11-C15-panel-without-fee.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - T11-C02 through T11-C05 cover panel appointment, independence and conflicts. T11-C07 through T11-C14 cover panel decision-making and written rulings.
 - Disciplinary panel members serve without a fee under T11-C15.
 - The Appointer is part of the [T12 Appeals process](../../T12-appeals/BASE/index.md).
-- T11-C06 — Filling a vacant seat was retired. Its clause ID is reserved and is not reused.
+- T11-C06 — Filling a vacant seat was retired. Its Clause ID is reserved and is not reused.
 - Clauses on how the Disciplinary hearing works are still to be drafted.
