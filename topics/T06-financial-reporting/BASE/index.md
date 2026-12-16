@@ -2,7 +2,7 @@
 
 **Topic ID:** T06  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -29,7 +29,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T06-C12 — Correcting a published report](T06-C12-corrections.md)
 - [T06-C13 — Digital access to financial reports](T06-C13-digital-access.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - The financial year ends on the last day of February under T04-C01. The proposed quarterly periods therefore run March to May, June to August, September to November, and December to February.
 - The five required reports are four quarterly reports and one Annual Financial Report.
@@ -51,8 +51,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - The minimum detail and format for the year-end financial position and the Annual Financial Report, provided the exact figures and required comparisons remain clear.
 - How corrected reports and prior versions are retained and displayed.
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

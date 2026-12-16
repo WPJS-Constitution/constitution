@@ -2,7 +2,7 @@
 
 **Topic ID:** T01  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
@@ -19,14 +19,14 @@ This Topic makes clear whom the Constitution serves, its formal status, its role
 - [T01-C05 — A new foundation](T01-C05-new-foundation.md)
 - [T01-C06 — Legal status and plain language](T01-C06-legal-status.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - The Constitution is being designed as a stand-alone framework for junior squash in the Western Cape. It should not refer to WPS or depend on WPS approval.
 - WPS affiliation conditions are a separate external relationship matter. They do not automatically determine the Constitution’s contents. Any provision that resembles external guidance must be chosen on its own merits for this body and community.
-- T01-C04 was retired because its general service principle is addressed more directly by T08-C04 and T08-C06. Its clause ID is not reused.
+- T01-C04 was retired because its general service principle is addressed more directly by T08-C04 and T08-C06. Its Clause ID is not reused.
 - Membership and voting rights, including who can formally amend the Constitution, are reserved for their own topics.
-- The exact legal form of the new WPJS body and the requirements for valid adoption need to be confirmed before this topic is closed.
+- The exact legal form of the new WPJS body and the requirements for valid adoption need to be confirmed as development continues.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: the starting point for this topic, not an adopted or closed Topic version. Each meaningful check-in should record why it is being made and what changed. When the topic is eventually closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.

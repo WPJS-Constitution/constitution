@@ -2,14 +2,14 @@
 
 **Topic ID:** T08  
 **Topic version:** BASE  
-**Status:** Draft in progress; not closed for a Constitution edition  
+**Status:** Draft in progress  
 **Approval status:** Proposal for discussion; not formally approved
 
 ## Origin and intended outcome
 
 This BASE records the starting principles for where authority within WPJS comes from, how it is assigned and used, how office holders remain answerable to the Constituency, and how decisions can be challenged independently.
 
-The clauses reflect the agreed principle that office holders serve the Constituency and the community WPJS exists to support. Holding a title does not create personal or unlimited power. Authority must come from this Constitution or be validly delegated under it.
+The Clauses reflect the agreed principle that office holders serve the Constituency and the community WPJS exists to support. Holding a title does not create personal or unlimited power. Authority must come from this Constitution or be validly delegated under it.
 
 No wording, rule, structure, or decision is inherited from a previous Constitution.
 
@@ -27,7 +27,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T08-C11 — Decisions can be challenged independently](T08-C11-independent-review.md)
 - [T08-C12 — The use of authority is visible](T08-C12-authority-transparency.md)
 
-## Design notes (not proposed Constitution clauses)
+## Design notes (not proposed Constitution Clauses)
 
 - The Constitution and its member-defined processes provide WPJS's internal authority, subject to applicable law.
 - T01-C01 states whom WPJS exists to serve. This Topic distinguishes that wider community from the formal Constituency that holds member decision rights.
@@ -37,7 +37,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - T05-C08 establishes that Governance and Operations are separate functions. T08-C08 describes the oversight boundary between them.
 - The Membership Topic will define eligible individual and institutional members, including the process by which an institution authorises a representative to cast its one vote and demonstrates how it reached that position.
 - A person may be an individual member and also be authorised to cast a separate vote for an institutional member. Those ballots are attached to distinct member entities, not duplicate personal memberships.
-- T08-C01 was retired because its statement of who WPJS serves duplicated T01-C01. Its clause ID is not reused.
+- T08-C01 was retired because its statement of who WPJS serves duplicated T01-C01. Its Clause ID is not reused.
 - Independent review is intended to ensure WPJS is not the final arbitrator of its own decisions. The reviewer’s appointment, process, powers, and any further appeal route remain open.
 - Requirements for recording significant decisions must support transparency without turning routine operational steps into unnecessary administration.
 - Policy may explain implementation but must not weaken or remove requirements in this Topic.
@@ -50,8 +50,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - Who hears an independent review, how independence is secured, and what outcomes the reviewer may order.
 - Which decisions are significant enough to require a record, and how those records are made available while protecting privacy and children.
 
-These questions do not prevent this BASE from recording the agreed starting principles. They must be resolved before the Topic is closed for a Constitution edition.
+These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
-## Change and closure record
+## Change record
 
-This is the BASE snapshot: a starting point for the Topic, not an adopted or closed Topic version. Each meaningful check-in should explain why it is being made and what changed. When the Topic is closed, it will be assigned to the next Constitution edition under the agreed versioning model.
+The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.
