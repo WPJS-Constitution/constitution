@@ -9,4 +9,5 @@ Constitutional Rationale is supporting documentation. It does not establish cons
 ## Topics
 
 - [T09 — The Disciplinary Process](T09-the-disciplinary-process.md)
+- [T13 — Membership](T13-membership.md)
 - [T18 — Dissolution and Succession](T18-dissolution-and-succession.md)

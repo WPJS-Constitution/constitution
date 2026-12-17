@@ -8,3 +8,35 @@
 ## Clauses in this Topic version
 
 - [T13-C01 — Purpose of Membership](T13-C01-purpose.md)
+- [T13-C02 — Qualification for Membership](T13-C02-qualification-for-membership.md)
+- [T13-C03 — Family Membership](T13-C03-family-membership.md)
+- [T13-C04 — Institutional Membership](T13-C04-institutional-membership.md)
+- [T13-C05 — Membership identity](T13-C05-membership-identity.md)
+- [T13-C06 — Membership term](T13-C06-membership-term.md)
+- [T13-C07 — Voting rights](T13-C07-voting-rights.md)
+- [T13-C08 — Representation](T13-C08-representation.md)
+- [T13-C09 — Representation Matrix](T13-C09-representation-matrix.md)
+- [T13-C10 — Classification of decisions](T13-C10-classification-of-decisions.md)
+- [T13-C11 — Authority to cast a vote](T13-C11-authority-to-cast-a-vote.md)
+- [T13-C12 — Evidence of a mandate](T13-C12-evidence-of-a-mandate.md)
+- [T13-C13 — Integrity of representation](T13-C13-integrity-of-representation.md)
+- [T13-C14 — Representation Policy](T13-C14-representation-policy.md)
+- [T13-C15 — Membership Register](T13-C15-membership-register.md)
+- [T13-C16 — Right to challenge](T13-C16-right-to-challenge.md)
+- [T13-C17 — Protection of Membership rights](T13-C17-protection-of-membership-rights.md)
+- [T13-C18 — Changes to Decision Categories](T13-C18-changes-to-decision-categories.md)
+
+## Outstanding development
+
+- Membership admission and verification.
+- Membership fees.
+- Changes in qualifying circumstances during a
+  Membership term.
+- Voluntary cessation and renewal of Membership.
+- Handling decisions spanning multiple Decision Categories.
+- The effect of a classification challenge on the
+  commencement of a ballot.
+
+## Constitutional Rationale
+
+- [Membership and Representation Model](../../../rationale/T13-membership.md)

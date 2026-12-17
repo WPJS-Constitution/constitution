@@ -33,10 +33,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - T01-C01 states whom WPJS exists to serve. This Topic distinguishes that wider community from the formal Constituency that holds member decision rights.
 - Parents and families make an important contribution to sustaining junior squash, including financially; this does not by itself define membership or voting rights.
 - The Constituency's powers, the authority delegated to Governance roles, and the authority delegated to Operations roles must be explicit.
-- A small elected Representative Council that selects an Operations Team from nominations is a model Rob has expressed interest in. It remains a proposal to test, not an agreed structure or a requirement imposed by King V.
 - T05-C08 establishes that Governance and Operations are separate functions. T08-C08 describes the oversight boundary between them.
-- The Membership Topic will define eligible individual and institutional members, including the process by which an institution authorises a representative to cast its one vote and demonstrates how it reached that position.
-- A person may be an individual member and also be authorised to cast a separate vote for an institutional member. Those ballots are attached to distinct member entities, not duplicate personal memberships.
+- [T13 — Membership](../../T13-membership/BASE/index.md) defines Family and Institutional Membership, including how Institutional Members authorise and cast their votes.
 - T08-C01 was retired because its statement of who WPJS serves duplicated T01-C01. Its Clause ID is not reused.
 - Independent review is intended to ensure WPJS is not the final arbitrator of its own decisions. The reviewer’s appointment, process, powers, and any further appeal route remain open.
 - Requirements for recording significant decisions must support transparency without turning routine operational steps into unnecessary administration.
