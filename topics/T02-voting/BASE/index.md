@@ -31,7 +31,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 
 - A proxy was considered. It is not included because electronic voting allows each member to cast their own vote without attending a meeting.
 - The outcome option with the highest count wins if it leads outright. A strict majority is not required. Abstentions count towards participation and are excluded from the outcome count.
-- The voter roll includes current Members who have paid the annual Membership fee when the ballot opens and stays fixed for that ballot. Each Membership identity on the roll has one vote.
+- The voter roll includes current Members who have paid the annual Membership fee for the current Membership term when the ballot opens and stays fixed for that ballot. Each Membership identity on the roll has one vote.
 - Voting is a duty, but the vote may close before every member responds if the remaining uncast ballots can no longer change the outcome or affect whether there is a tie.
 - Ballot privacy and a live aggregate count must both be supported: members can be confirmed as having voted, but their selected option is not linked to them or disclosed.
 - The Constitution should set durable voting principles; the specific electronic tool, reminders, access controls, and operational safeguards belong in policy.
