@@ -2,9 +2,6 @@
 
 **Status:** Proposed
 
-Every Member is entitled to one vote in every ballot
-put to the Constituency.
+Every Member who has paid the annual Membership fee is entitled to one vote in every ballot put to the Constituency.
 
-The number of people or constituencies represented by
-a Member does not increase the number of votes held by
-that Member.
+The number of people or constituencies represented by a Member does not increase the number of votes held by that Member.

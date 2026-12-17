@@ -25,11 +25,17 @@
 - [T13-C16 — Right to challenge](T13-C16-right-to-challenge.md)
 - [T13-C17 — Protection of Membership rights](T13-C17-protection-of-membership-rights.md)
 - [T13-C18 — Changes to Decision Categories](T13-C18-changes-to-decision-categories.md)
+- [T13-C19 — Admission of Family Members](T13-C19-admission-of-family-members.md)
+- [T13-C20 — Admission of Institutional Members](T13-C20-admission-of-institutional-members.md)
+- [T13-C21 — Refusal of Membership](T13-C21-refusal-of-membership.md)
+- [T13-C22 — Subsequent Membership applications](T13-C22-subsequent-membership-applications.md)
+- [T13-C23 — Right to challenge a refusal](T13-C23-right-to-challenge-a-refusal.md)
+- [T13-C24 — Membership fees](T13-C24-membership-fees.md)
+- [T13-C25 — Determination of Membership fees](T13-C25-determination-of-membership-fees.md)
+- [T13-C26 — Payment and voting rights](T13-C26-payment-and-voting-rights.md)
 
 ## Outstanding development
 
-- Membership admission and verification.
-- Membership fees.
 - Changes in qualifying circumstances during a
   Membership term.
 - Voluntary cessation and renewal of Membership.
