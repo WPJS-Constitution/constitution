@@ -2,6 +2,108 @@
 
 [Topic index](../topics/T13-membership/BASE/index.md)
 
+## Building Democracy into Junior Squash
+
+### The problem we are solving
+
+Traditional institutional representation often confers
+the right to vote without establishing the right to
+represent. Institutions are given voting rights without
+being required to establish whose interests they are
+representing, who determines their position or whether
+they have a mandate to express that position.
+
+Consequently, an institutional representative may vote
+in the interests of the Institution, or according to
+their personal preferences, while claiming to represent
+its constituency.
+
+Our approach recognises that **an Institution does not
+necessarily have the same constituency for every
+decision**. The legitimate source of its mandate depends
+on the nature of the decision.
+
+### A new Membership model
+
+Our proposed Membership model returns democratic
+authority to the people who make junior squash happen:
+the Families who support the players and the
+Institutions that actively contribute to their
+development.
+
+Each Membership carries one vote, activated through
+payment of a modest annual Membership fee, irrespective
+of the number of children in a Family or the size of
+an Institution.
+
+Neither ownership of infrastructure nor a commercial
+relationship with junior squash development, on its
+own, confers Membership.
+
+The most significant innovation is the introduction of
+**Decision Categories** and **Representation Matrices**.
+
+Every decision put to the Constituency is classified
+according to its nature. Decision Categories could
+include things like Constitutional, Player Development,
+Professional, Financial and Commercial, Operational,
+and Player Welfare.
+
+When an Institution becomes a Member, it declares the
+constituencies it represents and establishes a
+Representation Matrix identifying which constituency
+determines its position for each Decision Category.
+
+Its authorised representative then carries the
+position of that constituency rather than substituting
+their own preference.
+
+WPJS may require evidence of that mandate but cannot
+dictate how the constituency reaches its decision.
+
+The Representation Matrix remains fixed for the
+Membership year, preventing opportunistic changes.
+
+Decision classifications must be communicated and
+justified, and Members have the constitutional right
+to challenge them.
+
+The entire model is founded on three simple principles:
+
+> **WPJS classifies the decision.**
+>
+> **The Member registers who determines its position.**
+>
+> **The Member casts its vote.**
+
+Rather than merely introducing democracy at the point
+where a vote is cast, **we are building democratic
+accountability into the process by which that vote is
+determined.**
+
+### Practical examples
+
+The following illustrates how a squash academy might
+establish its Representation Matrix:
+
+| Proposed WPJS decision | Decision Category | Constituency authorising the academy's vote |
+|---|---|---|
+| Introduce a new junior competition format | Player Development | Junior players |
+| Introduce an annual academy affiliation fee | Financial and Commercial | Academy ownership |
+| Establish coaching accreditation requirements | Professional | Coaching staff |
+| Introduce administrative reporting requirements | Operational | Academy management |
+
+In every instance, the academy has one vote and one
+authorised representative. What changes is **whose
+mandate that representative carries**.
+
+We are not taking democracy away from Institutions.
+We are requiring Institutions to demonstrate the
+democracy they claim to represent.
+
+**Representation is no longer assumed by virtue of a
+position or title. It must be demonstrated.**
+
 ## Foundational principles
 
 - **WPJS classifies the decision.**
