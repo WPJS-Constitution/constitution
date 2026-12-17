@@ -214,6 +214,16 @@ These categories are illustrative starting points for the future Representation 
 | Membership fees cannot increase during the Membership term | [T13-C25](../topics/T13-membership/BASE/T13-C25-determination-of-membership-fees.md) |
 | Non-payment cannot prevent Membership | [T13-C26](../topics/T13-membership/BASE/T13-C26-payment-and-voting-rights.md) |
 | Payment activates voting rights without discretionary approval | [T13-C26](../topics/T13-membership/BASE/T13-C26-payment-and-voting-rights.md) and [T02-C02](../topics/T02-voting/BASE/T02-C02-voter-roll.md) |
+| Membership fees fund Membership administration only | [T13-C24](../topics/T13-membership/BASE/T13-C24-membership-fees.md) and [T13-C25](../topics/T13-membership/BASE/T13-C25-determination-of-membership-fees.md) |
+| Membership fees cannot subsidise other activities | [T13-C25](../topics/T13-membership/BASE/T13-C25-determination-of-membership-fees.md) |
+| Membership application and renewal must be accessible | [T13-C27](../topics/T13-membership/BASE/T13-C27-membership-application-and-renewal.md) |
+| Qualifying Families renew automatically where possible | [T13-C28](../topics/T13-membership/BASE/T13-C28-renewal-of-family-membership.md) |
+| Automatic renewal does not activate voting rights | [T13-C28](../topics/T13-membership/BASE/T13-C28-renewal-of-family-membership.md) |
+| Institutional renewal requires objective validation | [T13-C29](../topics/T13-membership/BASE/T13-C29-renewal-of-institutional-membership.md) |
+| Non-renewal does not prejudice future applications | [T13-C30](../topics/T13-membership/BASE/T13-C30-expiry-of-membership.md) |
+| Members may resign voluntarily | [T13-C31](../topics/T13-membership/BASE/T13-C31-voluntary-resignation.md) |
+| WPJS cannot terminate Membership during the Membership term | [T13-C32](../topics/T13-membership/BASE/T13-C32-prohibition-on-termination.md) |
+| Membership is not a condition of access to general information | [T13-C33](../topics/T13-membership/BASE/T13-C33-access-to-information.md) |
 
 ## Repository responsibilities
 
@@ -241,8 +251,8 @@ The Constitution establishes the rules and safeguards. The Representation Policy
 **Membership is established through qualification.**  
 **Voting rights are activated through payment of the annual Membership fee.**
 
-- The Membership fee supports the administration of WPJS.
-- The fee is based on a budget of anticipated administrative expenditure.
+- The Membership fee covers the costs directly attributable to Membership administration.
+- The fee is based on a budget of anticipated Membership administration costs.
 - The fee must be kept as low as reasonably possible.
 - The same fee applies to every Membership.
 - Membership fees require Constituency approval.
@@ -272,3 +282,83 @@ These figures assume a hypothetical Constituency of 430 Members, all paying the 
 | R15 | R6,450 |
 | R20 | R8,600 |
 | R25 | R10,750 |
+
+## Membership renewal
+
+- WPJS should not require Members to repeatedly
+  establish information it already holds.
+- Family Membership renews automatically where
+  continued qualification can be established.
+- Institutional Membership requires renewed validation
+  and confirmation of its Representation Matrix.
+- Application and renewal must be accessible to
+  everyone, preferably through a digital system.
+- Renewal must not become a mechanism for manipulating
+  the composition of the Constituency.
+- Membership renewal and payment of the annual
+  Membership fee are separate events.
+- Automatic renewal does not imply automatic payment
+  or activation of voting rights.
+
+| Renewal requirement | Family | Institution |
+|---|---|---|
+| Confirm continued qualification | Automatically where possible | Required |
+| Confirm or revise Representation Matrix | Not applicable | Required |
+| Committee validation | No | Yes |
+| Pay annual fee to activate voting rights | Yes | Yes |
+
+## Membership continuity and cessation
+
+Membership expires at the end of its term. If it is renewed, Membership continues in the next term. A Member may resign during a term. WPJS may not impose termination during the term.
+
+**Membership is not a reward for good behaviour.**
+
+WPJS may address misconduct through the established Disciplinary Process but may not use misconduct as a basis for terminating Membership.
+
+| Circumstance | Outcome |
+|---|---|
+| A Member repeatedly challenges the Committee | Membership continues |
+| A Member is found guilty of misconduct | Appropriate sanctions may apply, but Membership continues |
+| A Member fails to pay their Membership fee | Membership continues without voting rights |
+| A Family's last junior player stops playing squash | Membership continues until the end of the term |
+| An academy ceases to contribute to junior squash development | Eligibility is reassessed at renewal |
+| A Member voluntarily resigns | Membership ceases |
+| A Member does not renew | Membership expires at the AGM |
+
+## Membership and communication
+
+**Membership is a democratic relationship, not a communication subscription.**
+
+Membership must not become a gate through which people must pass to receive general information about junior squash.
+
+| Entitlement | Communication subscriber | Member |
+|---|---|---|
+| Receive general WPJS communications | Yes | Yes |
+| Receive tournament information | Yes | Yes |
+| Receive junior development information | Yes | Yes |
+| Exercise Membership rights | No | Yes |
+| Vote upon payment of Membership fee | No | Yes |
+
+## Ring-fencing Membership fees
+
+**The Membership fee funds Membership, not the organisation.**
+
+Membership fees are intended solely to recover the costs directly attributable to administering Membership.
+
+They are not a general revenue mechanism and must not subsidise other WPJS activities.
+
+The expenditure examples below are illustrative.
+
+| Expenditure | Funded by Membership fees? |
+|---|---|
+| Membership registration system | Yes |
+| Maintaining the Membership Register | Yes |
+| Membership application processing | Yes |
+| Membership renewal administration | Yes |
+| Membership fee collection costs | Yes |
+| Tournament administration | No |
+| IPT subsidies | No |
+| Team kit administration | No |
+| Coaching programmes | No |
+| General WPJS administration | No |
+| Marketing and promotional activities | No |

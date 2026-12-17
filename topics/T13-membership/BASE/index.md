@@ -33,12 +33,16 @@
 - [T13-C24 — Membership fees](T13-C24-membership-fees.md)
 - [T13-C25 — Determination of Membership fees](T13-C25-determination-of-membership-fees.md)
 - [T13-C26 — Payment and voting rights](T13-C26-payment-and-voting-rights.md)
+- [T13-C27 — Membership application and renewal](T13-C27-membership-application-and-renewal.md)
+- [T13-C28 — Renewal of Family Membership](T13-C28-renewal-of-family-membership.md)
+- [T13-C29 — Renewal of Institutional Membership](T13-C29-renewal-of-institutional-membership.md)
+- [T13-C30 — Expiry of Membership](T13-C30-expiry-of-membership.md)
+- [T13-C31 — Voluntary resignation](T13-C31-voluntary-resignation.md)
+- [T13-C32 — Prohibition on termination](T13-C32-prohibition-on-termination.md)
+- [T13-C33 — Access to information](T13-C33-access-to-information.md)
 
 ## Outstanding development
 
-- Changes in qualifying circumstances during a
-  Membership term.
-- Voluntary cessation and renewal of Membership.
 - Handling decisions spanning multiple Decision Categories.
 - The effect of a classification challenge on the
   commencement of a ballot.

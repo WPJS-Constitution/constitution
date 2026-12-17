@@ -2,6 +2,8 @@
 
 **Status:** Proposed
 
-An annual Membership fee must be established to contribute towards the administration of WPJS.
+An annual Membership fee must be established solely
+to cover the costs of administering Membership.
 
-The same Membership fee applies to every Membership, irrespective of its category.
+The same Membership fee applies to every Membership,
+irrespective of its category.
