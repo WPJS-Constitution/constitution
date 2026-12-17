@@ -19,7 +19,7 @@ See the [Constitution Versioning Workflow](../versioning.md) for how these recor
 | T10 | [Remediation](../topics/T10-remediation/BASE/index.md) | BASE | None | No numbered version yet | Review the proposed BASE Clauses |
 | T11 | [Disciplinary](../topics/T11-disciplinary/BASE/index.md) | BASE | None | No numbered version yet | Review the proposed Clauses and draft the hearing procedure. |
 | T12 | [Appeals](../topics/T12-appeals/BASE/index.md) | BASE | None | No numbered version yet | Review the proposed Appeals Clauses |
-| T13 | [Membership](../topics/T13-membership/BASE/index.md) | BASE | None | No numbered version yet | Develop Membership admission, fees, term changes and classification challenge procedures |
+| T13 | [Membership](../topics/T13-membership/BASE/index.md) | BASE | None | No numbered version yet | Develop procedures for changes in qualifying circumstances, voluntary cessation and renewal, and multi-category decisions and classification challenges |
 | T14 | [Governance and Operations](../topics/T14-governance-and-operations/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |
 | T15 | [Safeguarding and Player Welfare](../topics/T15-safeguarding-and-player-welfare/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |
 | T16 | [External Relationships and Affiliation](../topics/T16-external-relationships-and-affiliation/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |

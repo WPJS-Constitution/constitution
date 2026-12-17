@@ -19,7 +19,7 @@
   without needing to establish a separate legal entity.
 - A person may represent both a Family and an Institution
   under separate Membership identities.
-- Every Membership confers one vote.
+- Every paid Membership carries one vote, subject to the voter roll fixed when a ballot opens.
 - Decision Categories determine the source of an
   Institutional mandate, not voting eligibility.
 - Consulting junior players does not confer additional
@@ -91,7 +91,7 @@ These categories are illustrative starting points for the future Representation 
 
 | Constitutional guardrail | Clause |
 |---|---|
-| One Membership identity carries one vote | [T13-C07](../topics/T13-membership/BASE/T13-C07-voting-rights.md) |
+| One paid Membership identity carries one vote | [T13-C07](../topics/T13-membership/BASE/T13-C07-voting-rights.md) |
 | Representation Matrices cannot change during the Membership term | [T13-C09](../topics/T13-membership/BASE/T13-C09-representation-matrix.md) |
 | WPJS must disclose and justify its classification of decisions | [T13-C10](../topics/T13-membership/BASE/T13-C10-classification-of-decisions.md) |
 | A representative cannot substitute their own position for an authorised mandate | [T13-C11](../topics/T13-membership/BASE/T13-C11-authority-to-cast-a-vote.md) |
@@ -102,6 +102,16 @@ These categories are illustrative starting points for the future Representation 
 | Classification, representation and mandate can be challenged | [T13-C16](../topics/T13-membership/BASE/T13-C16-right-to-challenge.md) |
 | WPJS cannot disenfranchise a Member on the basis of conduct, opinions or voting decisions | [T13-C17](../topics/T13-membership/BASE/T13-C17-protection-of-membership-rights.md) |
 | Changes to Decision Categories take effect at the next Membership term | [T13-C18](../topics/T13-membership/BASE/T13-C18-changes-to-decision-categories.md) |
+| Admission of qualifying Families is automatic | [T13-C19](../topics/T13-membership/BASE/T13-C19-admission-of-family-members.md) |
+| Institutional admission is based on validation rather than discretionary selection | [T13-C20](../topics/T13-membership/BASE/T13-C20-admission-of-institutional-members.md) |
+| Refusals require written constitutional reasons | [T13-C21](../topics/T13-membership/BASE/T13-C21-refusal-of-membership.md) |
+| Previous refusals do not disqualify subsequent applications | [T13-C22](../topics/T13-membership/BASE/T13-C22-subsequent-membership-applications.md) |
+| Refused applicants have access to independent dispute resolution | [T13-C23](../topics/T13-membership/BASE/T13-C23-right-to-challenge-a-refusal.md) |
+| Membership fees are equal across Membership categories | [T13-C24](../topics/T13-membership/BASE/T13-C24-membership-fees.md) |
+| Membership fees are budget-driven and democratically approved | [T13-C25](../topics/T13-membership/BASE/T13-C25-determination-of-membership-fees.md) |
+| Membership fees cannot increase during the Membership term | [T13-C25](../topics/T13-membership/BASE/T13-C25-determination-of-membership-fees.md) |
+| Non-payment cannot prevent Membership | [T13-C26](../topics/T13-membership/BASE/T13-C26-payment-and-voting-rights.md) |
+| Payment activates voting rights without discretionary approval | [T13-C26](../topics/T13-membership/BASE/T13-C26-payment-and-voting-rights.md) and [T02-C02](../topics/T02-voting/BASE/T02-C02-voter-roll.md) |
 
 ## Repository responsibilities
 
@@ -113,3 +123,50 @@ These categories are illustrative starting points for the future Representation 
 | Constitutional Rationale | Preserves design reasoning and illustrative examples |
 
 The Constitution establishes the rules and safeguards. The Representation Policy configures Decision Categories and administrative requirements. The Membership Register records each Membership identity and its representation details.
+
+## Admission and protection of the Constituency
+
+- Admission of qualifying Families is automatic.
+- Institutional admission requires validation of qualification and representation.
+- The Committee validates applications against the Constitution. Qualifying applicants must be admitted.
+- The Committee cannot choose its own electorate.
+- Refusals must be supported by written constitutional reasons.
+- A previous refusal cannot prejudice a subsequent Membership application.
+- Applicants must have access to independent dispute resolution when challenging a refusal.
+
+## Membership fees and democratic accessibility
+
+**Membership is established through qualification.**  
+**Voting rights are activated through payment of the annual Membership fee.**
+
+- The Membership fee supports the administration of WPJS.
+- The fee is based on a budget of anticipated administrative expenditure.
+- The fee must be kept as low as reasonably possible.
+- The same fee applies to every Membership.
+- Membership fees require Constituency approval.
+- Non-payment does not prevent admission or renewal.
+- Non-payment does not affect other Membership rights.
+- Payment activates voting rights without discretionary approval by the Committee.
+- No hardship assessment, discretionary waiver or differentiated pricing mechanism is required.
+- Payment during a Membership term enables participation in subsequent ballots.
+
+| Membership right | Fee unpaid | Fee paid |
+|---|---|---|
+| Membership | Yes | Yes |
+| Receive communications | Yes | Yes |
+| Participate in discussions | Yes | Yes |
+| Raise an Objection against WPJS | Yes | Yes |
+| Cast a vote | No | Yes |
+
+The table assumes the Member’s payment status when the ballot opens.
+
+### Illustrative annual revenue
+
+These figures assume a hypothetical Constituency of 430 Members, all paying the illustrative fee.
+
+| Annual Membership fee | Potential annual revenue |
+|---:|---:|
+| R10 | R4,300 |
+| R15 | R6,450 |
+| R20 | R8,600 |
+| R25 | R10,750 |

@@ -9,3 +9,5 @@ Membership term.
 WPJS may not suspend or withdraw a Member's Membership
 or voting rights on the basis of that Member's conduct,
 opinions or voting decisions.
+
+Voting rights are activated by payment under [T13-C26](T13-C26-payment-and-voting-rights.md).
