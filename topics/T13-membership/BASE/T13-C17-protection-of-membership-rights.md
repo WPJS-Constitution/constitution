@@ -1,0 +1,11 @@
+# T13-C17 — Protection of Membership rights
+
+**Status:** Proposed
+
+Once Membership has been established, the Member's
+rights remain in effect for the duration of the
+Membership term.
+
+WPJS may not suspend or withdraw a Member's Membership
+or voting rights on the basis of that Member's conduct,
+opinions or voting decisions.
