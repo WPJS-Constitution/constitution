@@ -21,7 +21,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T08-C05 — Every role with authority has a clear mandate](T08-C05-role-mandates.md)
 - [T08-C06 — Office holders serve the community and answer to the Constituency](T08-C06-serve-constituency.md)
 - [T08-C07 — Operations has room to do its work](T08-C07-operational-discretion.md)
-- [T08-C08 — Governance oversees; Operations delivers](T08-C08-governance-operations.md)
+- [T08-C08 — Governance safeguards; Operations delivers](T08-C08-governance-operations.md)
 - [T08-C09 — The Constituency can exercise its stated powers](T08-C09-constituency-powers.md)
 - [T08-C10 — Office holders are accountable and removable](T08-C10-accountability-removal.md)
 - [T08-C11 — Decisions can be challenged independently](T08-C11-independent-review.md)
@@ -33,7 +33,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - T01-C01 states whom WPJS exists to serve. This Topic distinguishes that wider community from the formal Constituency that holds member decision rights.
 - Parents and families make an important contribution to sustaining junior squash, including financially; this does not by itself define membership or voting rights.
 - The Constituency's powers, the authority delegated to Governance roles, and the authority delegated to Operations roles must be explicit.
-- T05-C08 establishes that Governance and Operations are separate functions. T08-C08 describes the oversight boundary between them.
+- T05-C08 establishes that Governance and Operations are separate functions. T08-C08 describes the reciprocal accountability boundary between them; [T14 — Governance and Operations](../../T14-governance-and-operations/BASE/index.md) establishes their mandates, elections and accountability.
 - [T13 — Membership](../../T13-membership/BASE/index.md) defines Family and Institutional Membership, including how Institutional Members authorise and cast their votes.
 - T08-C01 was retired because its statement of who WPJS serves duplicated T01-C01. Its Clause ID is not reused.
 - Independent review is intended to ensure WPJS is not the final arbitrator of its own decisions. The reviewer’s appointment, process, powers, and any further appeal route remain open.
@@ -43,7 +43,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 ## Open design questions
 
 - Which decisions are reserved to the Constituency, which are delegated to Governance, and which are delegated to Operations.
-- How governing roles are elected, how operational roles are selected, and what powers each group holds.
+- Develop the election and replacement procedures identified in T14.
 - How the Constituency may initiate accountability or removal of a role holder, including one selected rather than directly elected.
 - Who hears an independent review, how independence is secured, and what outcomes the reviewer may order.
 - Which decisions are significant enough to require a record, and how those records are made available while protecting privacy and children.
