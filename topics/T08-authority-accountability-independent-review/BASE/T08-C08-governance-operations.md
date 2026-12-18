@@ -1,3 +1,3 @@
-# T08-C08 — Governance oversees; Operations delivers
+# T08-C08 — Governance safeguards; Operations delivers
 
-Governance holds Operations accountable for working within its mandate. It must not take over Operations’ day-to-day decisions. Operations must not oversee its own work. This applies the separation required by T05-C08.
+Governance safeguards constitutional rigour, fairness and transparency without managing or directing Operations. Operations delivers junior squash within its mandate. Neither body outranks the other; both are accountable to the Constituency. This applies the separation required by T05-C08 and established in T14.

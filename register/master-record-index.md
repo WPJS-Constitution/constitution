@@ -20,7 +20,7 @@ See the [Constitution Versioning Workflow](../versioning.md) for how these recor
 | T11 | [Disciplinary](../topics/T11-disciplinary/BASE/index.md) | BASE | None | No numbered version yet | Review the proposed Clauses and draft the hearing procedure. |
 | T12 | [Appeals](../topics/T12-appeals/BASE/index.md) | BASE | None | No numbered version yet | Review the proposed Appeals Clauses |
 | T13 | [Membership](../topics/T13-membership/BASE/index.md) | BASE | None | No numbered version yet | Develop procedures for multi-category decisions and classification challenges |
-| T14 | [Governance and Operations](../topics/T14-governance-and-operations/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |
+| T14 | [Governance and Operations](../topics/T14-governance-and-operations/BASE/index.md) | BASE | None | No numbered version yet | Review the proposed Governance and Operations Clauses and develop election, replacement and cross-Topic procedures |
 | T15 | [Safeguarding and Player Welfare](../topics/T15-safeguarding-and-player-welfare/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |
 | T16 | [External Relationships and Affiliation](../topics/T16-external-relationships-and-affiliation/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |
 | T17 | [Adoption, Amendment and Transition](../topics/T17-adoption-amendment-and-transition/BASE/index.md) | BASE | None | No numbered version yet | Develop Clauses beyond the purpose Clause |
