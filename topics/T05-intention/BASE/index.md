@@ -30,7 +30,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 ## Design notes (not proposed Constitution Clauses)
 
 - T05-C02 states what the Constitution establishes: outcomes, responsibilities, and safeguards. T05-C03 explains how to read and apply it as guidance for carrying out WPJS duties, not as a step-by-step operational script.
-- Operations and governance must be performed by separate groups. Later Topics must define the functions and arrangements needed to make this separation work.
+- Operations and Governance are separate bodies whose mandates and arrangements are established in [T14 — Governance and Operations](../../T14-governance-and-operations/BASE/index.md).
 - The Constitution governs WPJS. External guidance may be considered, but does not become part of the Constitution unless WPJS adopts it through its own process and within applicable law.
 - The authoritative text and Clause histories are maintained only through the designated version-controlled repository. Other copies may be used for reading or discussion but do not amend the authoritative text.
 - Deliberate discussion, participation, and discipline support sound decisions; speed alone is not a measure of good governance.
@@ -38,7 +38,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 
 ## Open design questions
 
-- What functions and responsibilities distinguish the Operations group from the governance group, and how will the separation be maintained in practice?
+- How will the election and replacement procedures identified in T14 be implemented?
 - What counts as external guidance adopted by WPJS, and through which process?
 - What supporting records, explanations, or evidence must accompany a proposed change to the Constitution?
 - How will version-control and repository access be maintained if the people responsible change?
