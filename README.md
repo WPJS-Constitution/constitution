@@ -36,6 +36,10 @@ Every outcome needs Topic-level development, consistency review, and the require
 
 - [Project-wide design principles](design-principles.md), including: “Governance is not a Thoroughbred; it is a Clydesdale.”
 
+## Clause keys
+
+- [Clause Keys](clause-keys.md): the permanent hidden key each Clause carries, its register and the automated checks on every pull request.
+
 ## Repository guide
 
 - [Preamble — BASE index](topics/T00-preamble/BASE/index.md)
