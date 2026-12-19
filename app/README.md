@@ -4,7 +4,7 @@ This is a read-only JavaScript single-page application. It reads the repository 
 
 ## Run it
 
-Open `index.html` in a modern browser after the app and source repository are publicly readable. The app lists **Current working draft** and any numbered editions supported by its tag lookup. It uses GitHub's public read APIs and needs no token, build step, or external CDN. The single HTML file bundles Marked 18.0.13 for Markdown rendering and DOMPurify 3.4.17 to sanitize rendered HTML; see `THIRD-PARTY-LICENSES.md` for their licenses.
+Open `index.html` in a modern browser after the app and source repository are publicly readable. The app lists **Current working draft** and any numbered editions supported by its tag lookup. It uses GitHub's public read APIs and needs no token, build step, or external CDN. The only exception is the comment form, which loads Cloudflare Turnstile when it is first opened (see **Member comments** below). The single HTML file bundles Marked 18.0.13 for Markdown rendering and DOMPurify 3.4.17 to sanitize rendered HTML; see `THIRD-PARTY-LICENSES.md` for their licenses.
 
 ## Preview, Markdown download, and PDF
 
@@ -13,6 +13,12 @@ After assembling, use the **Preview** and **Raw Markdown** tabs to switch betwee
 The Markdown renderer and HTML sanitizer are pinned and bundled inside `index.html`, so the app remains a single-file download and does not load either library from a CDN.
 
 The rendered Preview groups content into expandable Topic sections. The Markdown download remains complete, and PDF printing includes every Topic whether its Preview section is expanded or collapsed.
+
+## Member comments
+
+In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
+
+Comments can be sent only from an origin the Worker and the Turnstile widget allow: `https://rob.co.za` and, while testing, `http://localhost:8000`. Opened as a local file, the form says so and does not send. To test locally, run `python -m http.server 8000` in this folder and open `http://localhost:8000/`.
 
 ## Working assembly
 

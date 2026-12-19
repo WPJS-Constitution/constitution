@@ -70,6 +70,20 @@
     .topic-content > :first-child { margin-top: 0; }
     footer { margin: 18px 2px; color: var(--muted); font-size: .88rem; }
     .print-only { display: none; }
+    .clause-actions { margin: -.4em 0 1em; }
+    .clause-actions button { padding: 5px 11px; font-size: .86rem; font-weight: 600; }
+    #comment-dialog { width: min(100% - 32px, 620px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+    #comment-dialog::backdrop { background: rgb(23 32 42 / .45); }
+    #comment-form { padding: 22px 24px; }
+    #comment-form h2 { margin-bottom: 6px; }
+    #comment-form label { display: block; margin: 14px 0 6px; font-weight: 650; }
+    #comment-name { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    #comment-text { min-height: 170px; font: inherit; line-height: 1.5; background: white; }
+    #comment-count { margin: 4px 0 12px; text-align: right; }
+    #comment-turnstile { min-height: 65px; }
+    #comment-status { min-height: 1.5em; color: var(--muted); }
+    #comment-status[data-kind="error"] { color: var(--red); }
+    #comment-status[data-kind="success"] { color: var(--green); }
     @page { size: A4; margin: 18mm; }
     @media print {
       body { background: white; color: #111; }
@@ -127,6 +141,24 @@
     </section>
 
     <div id="print-output" class="markdown-body print-only" aria-hidden="true"></div>
+
+    <dialog id="comment-dialog" aria-labelledby="comment-heading">
+      <form id="comment-form" novalidate>
+        <h2 id="comment-heading">Comment on <span id="comment-clause"></span></h2>
+        <p class="meta">Comments are moderated. Yours will appear on the Clause's public discussion page once it has been approved. Your name is optional; if you give it, it is published with your comment.</p>
+        <label for="comment-name">Your name (optional)</label>
+        <input id="comment-name" maxlength="80" autocomplete="name">
+        <label for="comment-text">Your comment</label>
+        <textarea id="comment-text" maxlength="4000" spellcheck="true"></textarea>
+        <p id="comment-count" class="meta">0 / 4000</p>
+        <div id="comment-turnstile"></div>
+        <p id="comment-status" role="status" aria-live="polite"></p>
+        <div class="controls">
+          <button id="comment-send" type="submit">Send comment</button>
+          <button id="comment-close" class="secondary" type="button">Close</button>
+        </div>
+      </form>
+    </dialog>
 
     <footer>The numbered edition index identifies the Topics in an edition; the edition number identifies the matching Topic snapshot for each. The app downloads every linked Clause from those snapshots.</footer>
   </main>
@@ -253,6 +285,15 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     // The key is the permanent identity the member comments system will use;
     // the Label (id) can change.
     let assembledClauses = [];
+    // The ref and commit the current assembly was read from: { ref, sha }.
+    let assembledSource = null;
+
+    // Member comments: sent to the comments Worker (comments-worker/), which
+    // files them for moderation. See comments-worker/README.md.
+    const COMMENTS_URL = "https://constitution-comments.rob-rademeyer-cloudflare.workers.dev/comments";
+    const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    const TURNSTILE_SITE_KEY = "0x4AAAAAAG4EZIIZNE8CKgyj";
+    const TURNSTILE_ACTION = "clause-comment";
 
     function setStatus(message, kind = "info") {
       statusElement.textContent = message;
@@ -502,6 +543,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       sourceMeta.textContent = "";
       compiledMarkdown = "";
       assembledClauses = [];
+      assembledSource = null;
       setStatus("Preparing the selected Constitution source…");
 
       try {
@@ -589,6 +631,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         ].join("\n");
 
         assembledClauses = clauseRecords;
+        assembledSource = { ref: isNumberedEdition ? source.name : BRANCH, sha: source.sha };
         rawMarkdown.value = compiledMarkdown;
         const sanitizeOptions = {
           USE_PROFILES: { html: true },
@@ -596,6 +639,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           FORBID_ATTR: ["style"]
         };
         renderedOutput.innerHTML = DOMPurify.sanitize(renderTopicPreview(compiledMarkdown), sanitizeOptions);
+        addCommentButtons();
         // A separate, fully expanded copy used only when printing, so the on-screen
         // preview (collapsed Topics, selected tab) is never touched by printing.
         printOutput.innerHTML = DOMPurify.sanitize(marked.parse(compiledMarkdown, { gfm: true, breaks: false }), sanitizeOptions);
@@ -632,6 +676,156 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       });
       return html.join("\n");
     }
+
+    // ------------------------------------------------------------ comments
+
+    const commentDialog = document.getElementById("comment-dialog");
+    const commentForm = document.getElementById("comment-form");
+    const commentClauseName = document.getElementById("comment-clause");
+    const commentName = document.getElementById("comment-name");
+    const commentText = document.getElementById("comment-text");
+    const commentCount = document.getElementById("comment-count");
+    const commentStatus = document.getElementById("comment-status");
+    const commentSend = document.getElementById("comment-send");
+    const commentClose = document.getElementById("comment-close");
+    let commentClause = null;
+    let turnstileLoading = null;
+    let turnstileWidget = null;
+    let turnstileToken = "";
+    let commentSending = false;
+
+    function setCommentStatus(message, kind = "info") {
+      commentStatus.textContent = message;
+      commentStatus.dataset.kind = kind;
+    }
+
+    function updateCommentControls() {
+      commentCount.textContent = `${commentText.value.length} / ${commentText.maxLength}`;
+      commentSend.disabled = commentSending || !turnstileToken || !commentText.value.trim();
+    }
+
+    // A Comment button under each Clause heading in the preview. The print copy
+    // and the Markdown are left without them.
+    function addCommentButtons() {
+      const headings = new Map();
+      for (const heading of renderedOutput.querySelectorAll("h3")) {
+        const match = heading.textContent.match(/^(T\d+-C\d+)\b/);
+        if (match) headings.set(match[1], heading);
+      }
+      for (const clause of assembledClauses) {
+        const heading = headings.get(clause.id);
+        if (!heading) throw new Error(`The preview has no heading for ${clause.id}.`);
+        const title = heading.textContent.trim();
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "secondary";
+        button.textContent = "Comment";
+        button.setAttribute("aria-label", `Comment on ${title}`);
+        button.addEventListener("click", () => openCommentDialog(clause, title));
+        const actions = document.createElement("p");
+        actions.className = "clause-actions";
+        actions.append(button);
+        heading.after(actions);
+      }
+    }
+
+    function loadTurnstile() {
+      turnstileLoading ??= new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = TURNSTILE_SCRIPT;
+        script.async = true;
+        script.addEventListener("load", resolve);
+        script.addEventListener("error", () => {
+          script.remove();
+          turnstileLoading = null;
+          reject(new Error("The spam check could not be loaded. Check your connection, then close this box and try again."));
+        });
+        document.head.append(script);
+      });
+      return turnstileLoading;
+    }
+
+    async function prepareTurnstile() {
+      await loadTurnstile();
+      turnstileToken = "";
+      if (turnstileWidget !== null) {
+        turnstile.reset(turnstileWidget);
+        return;
+      }
+      turnstileWidget = turnstile.render("#comment-turnstile", {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: TURNSTILE_ACTION,
+        callback: token => { turnstileToken = token; updateCommentControls(); },
+        "expired-callback": () => { turnstileToken = ""; updateCommentControls(); },
+        "error-callback": () => {
+          turnstileToken = "";
+          updateCommentControls();
+          setCommentStatus("The spam check could not be completed. Close this box and try again.", "error");
+        }
+      });
+    }
+
+    async function openCommentDialog(clause, title) {
+      if (commentClause !== clause) {
+        commentText.value = "";
+        setCommentStatus("");
+      }
+      commentClause = clause;
+      commentClauseName.textContent = title;
+      updateCommentControls();
+      commentDialog.showModal();
+      commentText.focus();
+      if (location.protocol === "file:") {
+        setCommentStatus("Comments can only be sent from the published Builder at https://rob.co.za/constitution/.", "error");
+        return;
+      }
+      try {
+        await prepareTurnstile();
+      } catch (error) {
+        setCommentStatus(error.message, "error");
+      }
+    }
+
+    async function sendComment(event) {
+      event.preventDefault();
+      if (commentSend.disabled) return;
+      commentSending = true;
+      updateCommentControls();
+      setCommentStatus("Sending your comment…");
+      try {
+        const response = await fetch(COMMENTS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            clauseKey: commentClause.key,
+            clauseLabel: commentClause.id,
+            sourceRef: assembledSource.ref,
+            sourceSha: assembledSource.sha,
+            comment: commentText.value,
+            name: commentName.value,
+            turnstileToken
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) throw new Error(result.error || `Your comment could not be sent (error ${response.status}). Please try again later.`);
+        commentText.value = "";
+        setCommentStatus(result.message, "success");
+      } catch (error) {
+        setCommentStatus(error instanceof TypeError
+          ? "Could not reach the comments service. Check your connection and try again."
+          : error.message, "error");
+      } finally {
+        // A spam-check token can be used only once.
+        commentSending = false;
+        turnstileToken = "";
+        turnstile.reset(turnstileWidget);
+        updateCommentControls();
+      }
+    }
+
+    commentForm.addEventListener("submit", sendComment);
+    commentText.addEventListener("input", updateCommentControls);
+    commentClose.addEventListener("click", () => commentDialog.close());
 
     function downloadMarkdown() {
       if (!compiledMarkdown) return;
