@@ -51,7 +51,7 @@ function displayName(name) {
   return name.replace(/[\\`*_{}[\]<>()#+\-!|~]/g, "\\$&").replace(/@/g, "@\u200b");
 }
 
-function encodePayload(payload) {
+export function encodePayload(payload) {
   let binary = "";
   for (const byte of new TextEncoder().encode(JSON.stringify(payload))) binary += String.fromCharCode(byte);
   return btoa(binary);

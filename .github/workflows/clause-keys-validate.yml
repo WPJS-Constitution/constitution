@@ -87,6 +87,9 @@ jobs:
       - name: Run the comments Worker tests
         run: node --test "tests/comments-worker/*.test.mjs"
 
+      - name: Run the comments publisher tests
+        run: node --test "tests/comments-publisher/*.test.mjs"
+
       - name: Lint the workflows
         uses: docker://rhysd/actionlint:1.7.12
         with:
