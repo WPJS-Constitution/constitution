@@ -249,6 +249,10 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     let compiledMarkdown = "";
     let outputDate = "";
     let editionTags = new Map();
+    // One entry per assembled clause, in order: { id, key, topicId, path }.
+    // The key (null in sources from before clause keys) is the permanent
+    // identity the member comments system will use; the Label (id) can change.
+    let assembledClauses = [];
 
     function setStatus(message, kind = "info") {
       statusElement.textContent = message;
@@ -437,6 +441,25 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       return match[1];
     }
 
+    // Clause key lines (see clause-keys.md) identify a Clause permanently but are
+    // not part of its wording: read the key, then drop the line from the output.
+    const CLAUSE_KEY_LINE = /^\s*<!--\s*clause-key:\s*(\S*)\s*-->\s*$/;
+    const CLAUSE_KEY_PATTERN = /^[2-9a-hjkmnp-z]{8}$/;
+
+    function takeClauseKey(markdown, path) {
+      const keys = [];
+      const lines = markdown.split(/\r?\n/).filter(line => {
+        const match = line.match(CLAUSE_KEY_LINE);
+        if (match) keys.push(match[1]);
+        return !match;
+      });
+      if (keys.length > 1) throw new Error(`The clause file ${path} has more than one clause key line.`);
+      if (keys.length === 1 && !CLAUSE_KEY_PATTERN.test(keys[0])) {
+        throw new Error(`The clause file ${path} has a malformed clause key (“${keys[0]}”).`);
+      }
+      return { key: keys[0] || null, markdown: lines.join("\n") };
+    }
+
     function readEditionTopics(markdown, version) {
       const heading = markdown.match(/^#\s+Constitution Version\s+(\d+)\s*$/im);
       if (!heading || Number(heading[1]) !== version) throw new Error(`The edition record does not identify Constitution Version ${version}.`);
@@ -478,6 +501,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       printOutput.replaceChildren();
       sourceMeta.textContent = "";
       compiledMarkdown = "";
+      assembledClauses = [];
       setStatus("Preparing the selected Constitution source…");
 
       try {
@@ -509,6 +533,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           });
         }
         const allClauseIds = new Set();
+        const allClauseKeys = new Set();
+        const clauseRecords = [];
         const sections = [];
         let topicCount = 0;
         let clauseCount = 0;
@@ -530,7 +556,13 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
             const clauseId = extractClauseId(clauseText, topic.id, clausePath);
             if (allClauseIds.has(clauseId)) throw new Error(`The clause ID ${clauseId} appears more than once in the MRI topics.`);
             allClauseIds.add(clauseId);
-            clauses.push(`<!-- Source: ${clausePath} at ${source.sha} -->\n${shiftHeadings(clauseText)}`);
+            const { key, markdown: clauseBody } = takeClauseKey(clauseText, clausePath);
+            if (key) {
+              if (allClauseKeys.has(key)) throw new Error(`The clause key ${key} in ${clausePath} is used by another clause.`);
+              allClauseKeys.add(key);
+            }
+            clauseRecords.push({ id: clauseId, key, topicId: topic.id, path: clausePath });
+            clauses.push(`<!-- Source: ${clausePath} at ${source.sha} -->\n${shiftHeadings(clauseBody)}`);
             clauseCount++;
           }
 
@@ -558,6 +590,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           ""
         ].join("\n");
 
+        assembledClauses = clauseRecords;
         rawMarkdown.value = compiledMarkdown;
         const sanitizeOptions = {
           USE_PROFILES: { html: true },
