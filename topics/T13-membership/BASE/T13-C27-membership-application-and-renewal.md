@@ -1,4 +1,5 @@
 # T13-C27 — Membership application and renewal
+<!-- clause-key: rs3a8nba -->
 
 **Status:** Proposed
 

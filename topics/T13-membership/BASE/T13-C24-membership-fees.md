@@ -1,4 +1,5 @@
 # T13-C24 — Membership fees
+<!-- clause-key: panqjfqj -->
 
 **Status:** Proposed
 

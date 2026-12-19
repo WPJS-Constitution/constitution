@@ -1,4 +1,5 @@
 # T02-C10 — Ties and revotes
+<!-- clause-key: y7nzky8e -->
 
 If two or more outcome options have the same highest count and that count is greater than zero when voting closes, the vote is run again.
 

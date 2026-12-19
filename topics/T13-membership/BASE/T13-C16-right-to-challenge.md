@@ -1,4 +1,5 @@
 # T13-C16 — Right to challenge
+<!-- clause-key: xyzyw2km -->
 
 **Status:** Proposed
 

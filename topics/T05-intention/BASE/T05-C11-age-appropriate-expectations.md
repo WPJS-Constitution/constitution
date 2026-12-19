@@ -1,4 +1,5 @@
 # T05-C11 — Expectations must fit the junior player
+<!-- clause-key: mkgum6x9 -->
 
 **Status:** Proposed
 

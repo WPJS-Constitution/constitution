@@ -1,4 +1,5 @@
 # T13-C30 — Expiry of Membership
+<!-- clause-key: vgskdzzb -->
 
 **Status:** Proposed
 

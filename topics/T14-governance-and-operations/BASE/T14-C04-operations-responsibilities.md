@@ -1,4 +1,5 @@
 # T14-C04 — Operations responsibilities
+<!-- clause-key: sgus5cb7 -->
 
 **Status:** Proposed
 

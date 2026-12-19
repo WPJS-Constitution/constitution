@@ -1,4 +1,5 @@
 # T13-C29 — Renewal of Institutional Membership
+<!-- clause-key: rjk3mw7u -->
 
 **Status:** Proposed
 

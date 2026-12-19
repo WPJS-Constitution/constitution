@@ -1,4 +1,5 @@
 # T13-C18 — Changes to Decision Categories
+<!-- clause-key: ad5xu62r -->
 
 **Status:** Proposed
 

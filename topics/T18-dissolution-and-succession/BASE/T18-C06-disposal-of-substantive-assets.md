@@ -1,4 +1,5 @@
 # T18-C06 — Disposal of substantive assets
+<!-- clause-key: s86xzepx -->
 
 **Status:** Proposed
 

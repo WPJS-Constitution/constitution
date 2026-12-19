@@ -1,4 +1,5 @@
 # T14-C02 — Independent mandates
+<!-- clause-key: 679byyb6 -->
 
 **Status:** Proposed
 

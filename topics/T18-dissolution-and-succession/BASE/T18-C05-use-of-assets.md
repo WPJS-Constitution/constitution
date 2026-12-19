@@ -1,4 +1,5 @@
 # T18-C05 — Use of assets
+<!-- clause-key: tfk4amf2 -->
 
 **Status:** Proposed
 

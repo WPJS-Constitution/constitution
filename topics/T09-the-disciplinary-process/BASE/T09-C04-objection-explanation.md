@@ -1,4 +1,5 @@
 # T09-C04 — What a Member raising an Objection must explain
+<!-- clause-key: bdds8942 -->
 
 **Status:** Proposed
 

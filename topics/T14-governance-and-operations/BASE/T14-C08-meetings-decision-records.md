@@ -1,4 +1,5 @@
 # T14-C08 — Meetings and decision records
+<!-- clause-key: 5tcyh4c4 -->
 
 **Status:** Proposed
 

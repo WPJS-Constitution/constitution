@@ -1,4 +1,5 @@
 # T13-C26 — Payment and voting rights
+<!-- clause-key: 3burh7dq -->
 
 **Status:** Proposed
 

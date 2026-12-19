@@ -1,4 +1,5 @@
 # T11-C03 — The two members choose the Chair
+<!-- clause-key: qpvd8tjb -->
 
 **Status:** Proposed
 

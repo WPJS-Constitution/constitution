@@ -1,4 +1,5 @@
 # T18-C14 — Institutional continuity
+<!-- clause-key: 4jncf4h9 -->
 
 **Status:** Proposed
 

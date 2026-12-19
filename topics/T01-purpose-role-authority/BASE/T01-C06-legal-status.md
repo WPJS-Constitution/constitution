@@ -1,4 +1,5 @@
 # T01-C06 — Legal status and plain language
+<!-- clause-key: ztn4jge5 -->
 
 **Topic version:** BASE  
 **Status:** Proposed
