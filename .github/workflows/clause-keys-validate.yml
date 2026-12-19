@@ -1,0 +1,90 @@
+# Clause key validation and tests (clause-keys.md: Validation, Automated tests).
+#
+# Holds no secrets. Content is judged by the validator from main, so a pull
+# request cannot weaken the checks applied to it; the tests run this branch's
+# own scripts, which is safe because this workflow has no write credentials.
+name: clause-keys
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clause-keys-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main's validator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Check out the content to validate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/head', github.event.pull_request.number) || github.sha }}
+          path: content
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Validate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BOT_LOGIN: ${{ vars.CLAUSE_KEYS_BOT_LOGIN || 'wpjs-clause-keys-bot[bot]' }}
+        run: |
+          scripts="$GITHUB_WORKSPACE/trusted/scripts"
+          if [ ! -f "$scripts/clause-keys/cli.mjs" ]; then
+            echo "::notice::main has no validator yet (the first architecture pull request); using this branch's."
+            scripts="$GITHUB_WORKSPACE/content/scripts"
+          fi
+          args=(validate --repo content --head "$HEAD" --summary "$GITHUB_STEP_SUMMARY")
+          if [ -n "$BASE" ] && git -C content cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            args+=(--base "$BASE")
+          fi
+          if [ "$EVENT" = "pull_request" ]; then
+            # Squash and rebase merges rewrite commits, so provenance is checked on pull requests.
+            args+=(--verify-commits --repository "$GITHUB_REPOSITORY" --bot-login "$BOT_LOGIN")
+          fi
+          node "$scripts/clause-keys/cli.mjs" "${args[@]}"
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+
+      - name: Run the clause key tests
+        run: |
+          git config --global user.name "clause-keys tests"
+          git config --global user.email "tests@example.invalid"
+          node --test "tests/clause-keys/*.test.mjs"
+
+      - name: Lint the workflows
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color

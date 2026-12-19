@@ -18,7 +18,7 @@ The versioned Topic and Clause files are the source of truth. The assembled Cons
 
 **Adopt to confer authority.**
 
-Each Topic has a stable Topic ID. Each Clause has a stable Clause ID and its own Markdown file within the relevant Topic snapshot. Retired IDs are not reused. The Master Record Index (MRI) records Topic order, current working snapshot, latest numbered version and changes since that version.
+Each Topic has a stable Topic ID. Each Clause has its own Markdown file within the relevant Topic snapshot and a Clause Label, such as T03-C09. Within each Topic, Labels run from C01 without gaps, and Clauses are renumbered to keep them so. Each Clause file also carries a permanent clause key, assigned automatically when the Clause is introduced. A Clause keeps its key while it keeps its essential constitutional meaning, whatever changes to its Label, wording, title, Topic or position; a substantively replaced Clause is a new Clause with a new key. Keys are never changed or reused. Whether a Clause's identity survives an amendment is decided in pull request review. The [Clause Keys](clause-keys.md) specification sets out the rules and their automated checks. The Master Record Index (MRI) records Topic order, current working snapshot, latest numbered version and changes since that version.
 
 ## 3. BASE, MASTER and numbered editions
 
@@ -186,11 +186,14 @@ MASTER continues developing independently. V2 remains authoritative unless and u
 - `design-principles.md`: project-wide design principles.
 - `topics/`: BASE, MASTER and numbered Topic snapshots.
 - `register/master-record-index.md`: current Topic order, working snapshots, latest numbered versions and changes since those versions.
+- `register/clause-keys.md`: every clause key ever issued.
 - `versions/`: edition indexes, edition records and the authoritative current adopted edition designation in `versions/current-status.md`.
 - `rationale/`: supporting constitutional reasoning and examples, excluded from the Constitution.
 - `app/`: assembly and presentation application.
+- `scripts/` and `tests/`: repository automation and its tests.
+- `clause-keys.md`: the clause key specification.
 
-Edition creation must verify snapshot completeness, stable Clause identities, Topic ordering, references, carry-forward status and reproducible assembly. Historical numbered snapshots must not be changed during ordinary development. The MRI and current status records must be updated when new editions or working snapshots are established.
+Edition creation must verify snapshot completeness, clause keys and sequential Clause Labels, Topic ordering, references, carry-forward status and reproducible assembly. Historical numbered snapshots must not be changed during ordinary development. The MRI and current status records must be updated when new editions or working snapshots are established.
 
 ## 11. Decision still to be settled
 
