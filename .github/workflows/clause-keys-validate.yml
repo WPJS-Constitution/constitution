@@ -84,6 +84,9 @@ jobs:
           git config --global user.email "tests@example.invalid"
           node --test "tests/clause-keys/*.test.mjs"
 
+      - name: Run the comments Worker tests
+        run: node --test "tests/comments-worker/*.test.mjs"
+
       - name: Lint the workflows
         uses: docker://rhysd/actionlint:1.7.12
         with:

@@ -1,0 +1,30 @@
+# Cloudflare Worker that files member comments from the Constitution Builder
+# as issues in the private moderation repository. See README.md.
+
+name = "constitution-comments"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[vars]
+# Origins of pages allowed to post comments (comma-separated, no trailing slash).
+# The Turnstile widget's hostnames must match these.
+ALLOWED_ORIGINS = "https://rob.co.za"
+SOURCE_REPOSITORY = "WPJS-Constitution/constitution"
+INTAKE_REPOSITORY = "WPJS-Constitution/constitution-comments"
+# GitHub App "Create Constitution Comment" and its installation on constitution-comments.
+GITHUB_APP_ID = "6304180"
+GITHUB_INSTALLATION_ID = "195018788"
+
+# Secrets, set with `npx wrangler secret put <NAME>` (never committed):
+#   GITHUB_APP_PRIVATE_KEY  the App's private key, the .pem file exactly as GitHub downloads it
+#   TURNSTILE_SECRET_KEY    the Turnstile widget's secret key
+
+# At most 5 comments a minute from one IP address.
+[[ratelimits]]
+name = "COMMENT_RATE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
