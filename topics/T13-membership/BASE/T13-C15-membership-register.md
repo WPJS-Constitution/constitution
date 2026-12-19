@@ -1,4 +1,5 @@
 # T13-C15 — Membership Register
+<!-- clause-key: ac6v9kt4 -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T15-C01 — Purpose of Safeguarding and Player Welfare
+<!-- clause-key: 2vhdnmc8 -->
 
 **Status:** Proposed
 

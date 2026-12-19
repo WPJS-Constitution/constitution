@@ -1,4 +1,5 @@
 # T11-C08 — Check how the authority was used
+<!-- clause-key: w79avba5 -->
 
 **Status:** Proposed
 

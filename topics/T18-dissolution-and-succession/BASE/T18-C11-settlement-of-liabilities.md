@@ -1,4 +1,5 @@
 # T18-C11 — Settlement of liabilities
+<!-- clause-key: s4kzmwzj -->
 
 **Status:** Proposed
 

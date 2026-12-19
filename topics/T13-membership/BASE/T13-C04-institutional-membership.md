@@ -1,4 +1,5 @@
 # T13-C04 — Institutional Membership
+<!-- clause-key: 9sbjars7 -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T12-C19 — The appeal panel allocates the costs
+<!-- clause-key: e7h79nyc -->
 
 **Status:** Proposed
 

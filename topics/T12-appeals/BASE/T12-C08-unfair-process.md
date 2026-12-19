@@ -1,4 +1,5 @@
 # T12-C08 — Unfair process
+<!-- clause-key: fx4p8z7r -->
 
 **Status:** Proposed
 

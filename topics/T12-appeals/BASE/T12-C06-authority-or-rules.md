@@ -1,4 +1,5 @@
 # T12-C06 — Error about authority or the rules
+<!-- clause-key: fmknzv2v -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T10-C05 — Written record of the views expressed
+<!-- clause-key: hnkwanq2 -->
 
 **Status:** Proposed
 

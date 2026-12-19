@@ -1,4 +1,5 @@
 # T16-C01 — Purpose of External Relationships and Affiliation
+<!-- clause-key: qnvyqhwb -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T18-C03 — Continued existence
+<!-- clause-key: qvh7y6ew -->
 
 **Status:** Proposed
 

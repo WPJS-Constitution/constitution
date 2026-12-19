@@ -1,4 +1,5 @@
 # T12-C15 — Fair opportunity to put a case
+<!-- clause-key: 9sd72662 -->
 
 **Status:** Proposed
 

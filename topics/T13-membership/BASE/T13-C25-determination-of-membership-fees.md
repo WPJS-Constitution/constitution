@@ -1,4 +1,5 @@
 # T13-C25 — Determination of Membership fees
+<!-- clause-key: 5w5dkn9e -->
 
 **Status:** Proposed
 

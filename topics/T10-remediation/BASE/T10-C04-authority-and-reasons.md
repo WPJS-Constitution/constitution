@@ -1,4 +1,5 @@
 # T10-C04 — Authority and reasons for a disputed decision
+<!-- clause-key: 8waqq8aa -->
 
 **Status:** Proposed
 
