@@ -250,8 +250,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     let outputDate = "";
     let editionTags = new Map();
     // One entry per assembled clause, in order: { id, key, topicId, path }.
-    // The key (null in sources from before clause keys) is the permanent
-    // identity the member comments system will use; the Label (id) can change.
+    // The key is the permanent identity the member comments system will use;
+    // the Label (id) can change.
     let assembledClauses = [];
 
     function setStatus(message, kind = "info") {
@@ -453,11 +453,11 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         if (match) keys.push(match[1]);
         return !match;
       });
-      if (keys.length > 1) throw new Error(`The clause file ${path} has more than one clause key line.`);
-      if (keys.length === 1 && !CLAUSE_KEY_PATTERN.test(keys[0])) {
+      if (keys.length !== 1) throw new Error(`The clause file ${path} has ${keys.length} clause key lines; it must have exactly one.`);
+      if (!CLAUSE_KEY_PATTERN.test(keys[0])) {
         throw new Error(`The clause file ${path} has a malformed clause key (“${keys[0]}”).`);
       }
-      return { key: keys[0] || null, markdown: lines.join("\n") };
+      return { key: keys[0], markdown: lines.join("\n") };
     }
 
     function readEditionTopics(markdown, version) {
@@ -557,10 +557,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
             if (allClauseIds.has(clauseId)) throw new Error(`The clause ID ${clauseId} appears more than once in the MRI topics.`);
             allClauseIds.add(clauseId);
             const { key, markdown: clauseBody } = takeClauseKey(clauseText, clausePath);
-            if (key) {
-              if (allClauseKeys.has(key)) throw new Error(`The clause key ${key} in ${clausePath} is used by another clause.`);
-              allClauseKeys.add(key);
-            }
+            if (allClauseKeys.has(key)) throw new Error(`The clause key ${key} in ${clausePath} is used by another clause.`);
+            allClauseKeys.add(key);
             clauseRecords.push({ id: clauseId, key, topicId: topic.id, path: clausePath });
             clauses.push(`<!-- Source: ${clausePath} at ${source.sha} -->\n${shiftHeadings(clauseBody)}`);
             clauseCount++;
