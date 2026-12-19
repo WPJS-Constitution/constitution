@@ -69,23 +69,20 @@
     .topic-content { padding: 0 16px 16px; }
     .topic-content > :first-child { margin-top: 0; }
     footer { margin: 18px 2px; color: var(--muted); font-size: .88rem; }
+    .print-only { display: none; }
     @page { size: A4; margin: 18mm; }
     @media print {
       body { background: white; color: #111; }
       main { width: 100%; margin: 0; }
-      header, .build-section, footer, .tabs, #output-heading, #raw-panel, #status, #source-meta { display: none !important; }
-      section { padding: 0; margin: 0; border: 0; border-radius: 0; }
-      #rendered-output { min-height: 0; padding: 0; border: 0; overflow: visible; }
+      /* Print only the hidden, fully expanded copy; the interactive page is left alone. */
+      main > :not(#print-output) { display: none !important; }
+      #print-output { display: block !important; }
       .markdown-body { font-size: 10.5pt; line-height: 1.45; }
       .markdown-body h1, .markdown-body h2, .markdown-body h3 { break-after: avoid-page; }
+      .markdown-body h2 { font-size: 16pt; }
       .markdown-body table, .markdown-body blockquote, .markdown-body pre { break-inside: avoid; }
       .markdown-body a { color: inherit; text-decoration: none; }
-      .topic-group, .topic-content { display: block !important; }
-      .topic-group:not([open]) > .topic-content { display: block !important; }
-      .topic-summary { display: block !important; cursor: default; list-style: none; padding: 0; margin: 1.5em 0 .5em; font-size: 16pt; color: #111; }
-      .topic-summary::-webkit-details-marker { display: none; }
-      .topic-group { border: 0; margin: 0; padding: 0; }
-      .topic-content { padding: 0; }
+      .markdown-body hr { border: 0; border-top: 1px solid #bbb; }
     }
     @media (max-width: 600px) {
       main { width: min(100% - 20px, 1060px); margin: 18px auto; }
@@ -128,6 +125,8 @@
         <textarea id="raw-markdown" aria-label="Compiled Constitution Markdown" readonly spellcheck="false" placeholder="Your assembled Markdown will appear here."></textarea>
       </div>
     </section>
+
+    <div id="print-output" class="markdown-body print-only" aria-hidden="true"></div>
 
     <footer>The numbered edition index identifies the Topics in an edition; the edition number identifies the matching Topic snapshot for each. The app downloads every linked Clause from those snapshots.</footer>
   </main>
@@ -242,6 +241,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const sourceMeta = document.getElementById("source-meta");
     const renderedOutput = document.getElementById("rendered-output");
     const rawMarkdown = document.getElementById("raw-markdown");
+    const printOutput = document.getElementById("print-output");
     const previewTab = document.getElementById("preview-tab");
     const rawTab = document.getElementById("raw-tab");
     const previewPanel = document.getElementById("preview-panel");
@@ -475,6 +475,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       printButton.disabled = true;
       rawMarkdown.value = "";
       renderedOutput.replaceChildren();
+      printOutput.replaceChildren();
       sourceMeta.textContent = "";
       compiledMarkdown = "";
       setStatus("Preparing the selected Constitution source…");
@@ -558,12 +559,15 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         ].join("\n");
 
         rawMarkdown.value = compiledMarkdown;
-        const renderedHtml = renderTopicPreview(compiledMarkdown);
-        renderedOutput.innerHTML = DOMPurify.sanitize(renderedHtml, {
+        const sanitizeOptions = {
           USE_PROFILES: { html: true },
           FORBID_TAGS: ["audio", "iframe", "img", "object", "script", "style", "video"],
           FORBID_ATTR: ["style"]
-        });
+        };
+        renderedOutput.innerHTML = DOMPurify.sanitize(renderTopicPreview(compiledMarkdown), sanitizeOptions);
+        // A separate, fully expanded copy used only when printing, so the on-screen
+        // preview (collapsed Topics, selected tab) is never touched by printing.
+        printOutput.innerHTML = DOMPurify.sanitize(marked.parse(compiledMarkdown, { gfm: true, breaks: false }), sanitizeOptions);
         sourceMeta.textContent = `Built from ${isNumberedEdition ? `tag ${source.name}` : "main"} at ${source.sha}. ${topicCount} Topics and ${clauseCount} clauses.`;
         setStatus("Compilation complete. Review the preview or raw Markdown, then download it or print to PDF.", "success");
         downloadButton.disabled = false;
@@ -639,7 +643,6 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     downloadButton.addEventListener("click", downloadMarkdown);
     printButton.addEventListener("click", () => {
       if (!compiledMarkdown) return;
-      selectOutputTab("preview");
       window.print();
     });
     loadEditionChoices();
