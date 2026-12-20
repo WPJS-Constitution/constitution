@@ -18,6 +18,11 @@ The rendered Preview groups content into expandable Topic sections. The Markdown
 
 In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
 
+Next to **Comment**, two counters appear when they are above 0:
+
+- **x pending** counts the comments sent from this page that are awaiting moderation, and lists them. They are kept only in the page's memory: assembling again or leaving the page clears them, and the browser asks for confirmation before the page is left while there are any. The comments themselves are already filed; only the reminder is lost.
+- **x approved** counts the published comments on the Clause. After assembling, the Builder lists the `clause-discussion` issues in one GitHub call per 100 discussions and matches them to Clauses by key; opening the counter reads that discussion's comments and shows each name, date, edition and text, with a link to the discussion on GitHub. Comments belong to the Clause key, so they are shown whichever edition is assembled. If the list cannot be read, the Constitution is still shown and the status says so.
+
 Comments can be sent only from an origin the Worker and the Turnstile widget allow: `https://rob.co.za` and, for local testing, `http://localhost`. Opened as a local file, the form says so and does not send. To test locally, serve this folder from IIS as the application `constitution` under the Default Web Site and open `http://localhost/constitution/`.
 
 ## Working assembly

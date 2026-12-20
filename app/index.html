@@ -72,8 +72,22 @@
     .topic-content > :first-child { margin-top: 0; }
     footer { margin: 18px 2px; color: var(--muted); font-size: .88rem; }
     .print-only { display: none; }
-    .clause-actions { margin: -.4em 0 1em; }
+    .clause-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: -.4em 0 1em; }
     .clause-actions button { padding: 5px 11px; font-size: .86rem; font-weight: 600; }
+    .clause-actions button.pending { color: #7a4b00; background: #fff1d6; }
+    .clause-actions button.approved { color: var(--green); background: #e3f3ea; }
+    #thread-dialog { width: min(100% - 32px, 680px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+    #thread-dialog::backdrop { background: rgb(23 32 42 / .45); }
+    #thread-body { padding: 22px 24px; }
+    #thread-body h2 { margin-bottom: 6px; }
+    #thread-list { list-style: none; margin: 14px 0; padding: 0; max-height: 60vh; overflow-y: auto; }
+    #thread-list li { margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid var(--line); background: #f6f8fa; }
+    #thread-list li.pending { border-left-color: #d9a441; }
+    #thread-list li.approved { border-left-color: var(--green); }
+    #thread-list .thread-meta { margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
+    #thread-list .thread-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #thread-status { min-height: 1.5em; color: var(--muted); }
+    #thread-status[data-kind="error"] { color: var(--red); }
     #comment-dialog { width: min(100% - 32px, 620px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
     #comment-dialog::backdrop { background: rgb(23 32 42 / .45); }
     #comment-form { padding: 22px 24px; }
@@ -169,6 +183,19 @@
           <button id="comment-close" class="secondary" type="button">Close</button>
         </div>
       </form>
+    </dialog>
+
+    <dialog id="thread-dialog" aria-labelledby="thread-heading">
+      <div id="thread-body">
+        <h2 id="thread-heading"></h2>
+        <p id="thread-note" class="meta"></p>
+        <p id="thread-status" role="status" aria-live="polite"></p>
+        <ul id="thread-list"></ul>
+        <div class="controls">
+          <a id="thread-link" target="_blank" rel="noopener" hidden>View the discussion on GitHub</a>
+          <button id="thread-close" class="secondary" type="button">Close</button>
+        </div>
+      </div>
     </dialog>
 
     <footer>The numbered edition index identifies the Topics in an edition; the edition number identifies the matching Topic snapshot for each. The app downloads every linked Clause from those snapshots.</footer>
@@ -299,6 +326,14 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     let assembledClauses = [];
     // The ref and commit the current assembly was read from: { ref, sha }.
     let assembledSource = null;
+    // Comments by clause key, for the current assembly only: both are cleared
+    // when assembling. Pending ones live only in this page's memory.
+    // pendingComments: key -> [{ name, comment, sentAt }]
+    // discussions: key -> { number, url, count, comments (once read) }
+    const pendingComments = new Map();
+    const discussions = new Map();
+    // The Comment / pending / approved buttons under each clause heading, by key.
+    const clauseActions = new Map();
 
     // Member comments: sent to the comments Worker (comments-worker/), which
     // files them for moderation. See comments-worker/README.md.
@@ -556,6 +591,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       compiledMarkdown = "";
       assembledClauses = [];
       assembledSource = null;
+      pendingComments.clear();
+      discussions.clear();
+      clauseActions.clear();
       setStatus("Preparing the selected Constitution source…");
 
       try {
@@ -662,7 +700,17 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         // preview (collapsed Topics, selected tab) is never touched by printing.
         printOutput.innerHTML = DOMPurify.sanitize(marked.parse(compiledMarkdown, { gfm: true, breaks: false }), sanitizeOptions);
         sourceMeta.textContent = `Built from ${isNumberedEdition ? `tag ${source.name}` : "main"} at ${source.sha}. ${topicCount} Topics and ${clauseCount} clauses.`;
-        setStatus("Compilation complete. Review the preview or raw Markdown, then download it or print to PDF.", "success");
+        // Approved comments are extra: if GitHub cannot list them, the
+        // Constitution is still shown and the status says so.
+        setStatus("Reading approved comments from the GitHub repository…");
+        let commentsNote = "";
+        try {
+          await loadDiscussions();
+        } catch (error) {
+          commentsNote = ` Approved comments could not be loaded: ${error.message}`;
+        }
+        assembledClauses.forEach(updateClauseActions);
+        setStatus(`Compilation complete. Review the preview or raw Markdown, then download it or print to PDF.${commentsNote}`, "success");
         downloadButton.disabled = false;
         printButton.disabled = false;
       } catch (error) {
@@ -749,8 +797,154 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         actions.className = "clause-actions";
         actions.append(button);
         heading.after(actions);
+        clauseActions.set(clause.key, { actions, commentButton: button, title });
       }
     }
+
+    // Redraws a clause's "x pending" and "x approved" counters after its Comment
+    // button. Either is left out while its count is 0.
+    function updateClauseActions(clause) {
+      const { actions, commentButton, title } = clauseActions.get(clause.key);
+      const pending = pendingComments.get(clause.key)?.length ?? 0;
+      const approved = discussions.get(clause.key)?.count ?? 0;
+      const counters = [];
+      for (const [kind, count] of [["pending", pending], ["approved", approved]]) {
+        if (!count) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `secondary ${kind}`;
+        button.textContent = `${count} ${kind}`;
+        button.setAttribute("aria-label", `${count} ${kind} comment${count === 1 ? "" : "s"} on ${title}`);
+        button.addEventListener("click", () => openThread(clause, title, kind));
+        counters.push(button);
+      }
+      actions.replaceChildren(commentButton, ...counters);
+    }
+
+    async function fetchGitHubJson(url, description) {
+      let response;
+      try {
+        response = await fetch(url, { headers: { "Accept": "application/vnd.github+json" }, cache: "no-store" });
+      } catch (error) {
+        throw new Error(`Could not reach GitHub while reading ${description}.`);
+      }
+      if (response.status === 403 || response.status === 429) throw new Error(`GitHub temporarily refused the request for ${description}. Please wait a little and try again.`);
+      if (!response.ok) throw new Error(`GitHub returned ${response.status} while reading ${description}.`);
+      return response.json();
+    }
+
+    // Every page of a GitHub list.
+    async function fetchGitHubList(path, description) {
+      const items = [];
+      for (let page = 1; ; page++) {
+        const separator = path.includes("?") ? "&" : "?";
+        const pageItems = await fetchGitHubJson(`${API_ROOT}${path}${separator}per_page=100&page=${page}`, description);
+        items.push(...pageItems);
+        if (pageItems.length < 100) return items;
+      }
+    }
+
+    // The comments publisher (comments-publisher/) keeps one public issue per
+    // clause, labelled clause-discussion and naming the clause key in its body.
+    // Each approved comment on it is a comment by the publisher.
+    const DISCUSSION_LABEL = "clause-discussion";
+    const DISCUSSION_KEY_LINE = /^<!-- clause-key: ([2-9a-hjkmnp-z]{8}) -->$/m;
+    const COMMENT_PAYLOAD_LINE = /^<!-- constitution-comment: ([A-Za-z0-9+/=]+) -->$/m;
+
+    async function loadDiscussions() {
+      const issues = await fetchGitHubList(`/issues?labels=${DISCUSSION_LABEL}&state=all`, "the approved comments");
+      for (const issue of issues) {
+        const match = DISCUSSION_KEY_LINE.exec(issue.body || "");
+        if (!match) throw new Error(`Discussion issue #${issue.number} does not name a clause key.`);
+        if (discussions.has(match[1])) throw new Error(`Clause key ${match[1]} has more than one discussion issue.`);
+        discussions.set(match[1], { number: issue.number, url: issue.html_url, count: issue.comments, comments: null });
+      }
+    }
+
+    function decodeCommentPayload(body, discussionNumber) {
+      const match = COMMENT_PAYLOAD_LINE.exec(body || "");
+      if (!match) throw new Error(`Discussion issue #${discussionNumber} has a comment that was not published through moderation.`);
+      const bytes = Uint8Array.from(atob(match[1]), character => character.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function describeRef(ref) {
+      if (ref === BRANCH) return "the working draft";
+      const edition = ref.match(/^constitution-v(\d+)$/);
+      if (!edition) throw new Error(`A comment names an unknown source, ${ref}.`);
+      return `Version ${edition[1]}`;
+    }
+
+    function formatDate(value) {
+      return new Date(value).toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    const threadDialog = document.getElementById("thread-dialog");
+    const threadHeading = document.getElementById("thread-heading");
+    const threadNote = document.getElementById("thread-note");
+    const threadStatus = document.getElementById("thread-status");
+    const threadList = document.getElementById("thread-list");
+    const threadLink = document.getElementById("thread-link");
+
+    function showThread(kind, entries) {
+      threadList.replaceChildren(...entries.map(entry => {
+        const item = document.createElement("li");
+        item.className = kind;
+        const meta = document.createElement("p");
+        meta.className = "thread-meta";
+        meta.textContent = entry.meta;
+        const text = document.createElement("p");
+        text.className = "thread-text";
+        text.textContent = entry.comment;
+        item.append(meta, text);
+        return item;
+      }));
+    }
+
+    async function openThread(clause, title, kind) {
+      threadHeading.textContent = `${kind === "pending" ? "Pending" : "Approved"} comments on ${title}`;
+      threadStatus.textContent = "";
+      threadStatus.dataset.kind = "info";
+      threadList.replaceChildren();
+      threadLink.hidden = true;
+      threadDialog.showModal();
+
+      if (kind === "pending") {
+        threadNote.textContent = "Sent from this page and awaiting moderation. Once approved, they appear under approved comments. This list is kept only until you assemble again or leave the page.";
+        showThread(kind, pendingComments.get(clause.key).map(entry => ({
+          meta: `${entry.name || "Anonymous"} · ${formatDate(entry.sentAt)} · awaiting moderation`,
+          comment: entry.comment
+        })));
+        return;
+      }
+
+      const discussion = discussions.get(clause.key);
+      threadNote.textContent = "Comments follow the clause through every edition; each shows the edition it was made on.";
+      threadLink.href = discussion.url;
+      threadLink.hidden = false;
+      try {
+        if (!discussion.comments) {
+          threadStatus.textContent = "Reading the approved comments from the GitHub repository…";
+          const comments = await fetchGitHubList(`/issues/${discussion.number}/comments`, "the approved comments");
+          discussion.comments = comments.map(comment => decodeCommentPayload(comment.body, discussion.number));
+          threadStatus.textContent = "";
+        }
+        showThread(kind, discussion.comments.map(payload => ({
+          meta: `${payload.name || "Anonymous"} · ${formatDate(payload.submittedAt)} · on ${describeRef(payload.sourceRef)}`,
+          comment: payload.comment
+        })));
+      } catch (error) {
+        threadStatus.textContent = error.message;
+        threadStatus.dataset.kind = "error";
+      }
+    }
+
+    document.getElementById("thread-close").addEventListener("click", () => threadDialog.close());
+
+    // Pending comments are kept only in this page, so warn before it is left.
+    window.addEventListener("beforeunload", event => {
+      if (pendingComments.size) event.preventDefault();
+    });
 
     function loadTurnstile() {
       turnstileLoading ??= new Promise((resolve, reject) => {
@@ -841,6 +1035,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.ok) throw new Error(result.error || `Your comment could not be sent (error ${response.status}). Please try again later.`);
         const name = commentName.value.trim();
+        if (!pendingComments.has(commentClause.key)) pendingComments.set(commentClause.key, []);
+        pendingComments.get(commentClause.key).push({ name, comment: commentText.value, sentAt: new Date() });
+        updateClauseActions(commentClause);
         commentSentText.textContent = commentText.value;
         commentSentName.textContent = name ? `Sent as ${name}.` : "Sent anonymously.";
         commentText.value = "";
