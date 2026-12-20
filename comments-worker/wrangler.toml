@@ -12,8 +12,8 @@ enabled = true
 [vars]
 # Origins of pages allowed to post comments (comma-separated, no trailing slash).
 # The Turnstile widget's hostnames must match these.
-# http://localhost:8000 is for testing before the Builder form goes live; remove it then.
-ALLOWED_ORIGINS = "https://rob.co.za, http://localhost:8000"
+# http://localhost is for testing the Builder through the local IIS site (http://localhost/constitution/).
+ALLOWED_ORIGINS = "https://rob.co.za, http://localhost"
 SOURCE_REPOSITORY = "WPJS-Constitution/constitution"
 INTAKE_REPOSITORY = "WPJS-Constitution/constitution-comments"
 # GitHub App "Create Constitution Comment" and its installation on constitution-comments.
