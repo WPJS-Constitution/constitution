@@ -83,6 +83,7 @@
     #comment-text { min-height: 170px; font: inherit; line-height: 1.5; background: white; }
     #comment-count { margin: 4px 0 12px; text-align: right; }
     #comment-turnstile { min-height: 65px; }
+    #comment-sent-text { margin: 6px 0 10px; padding: 10px 14px; border-left: 4px solid var(--line); background: #f6f8fa; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; overflow-y: auto; }
     #comment-status { min-height: 1.5em; color: var(--muted); }
     #comment-status[data-kind="error"] { color: var(--red); }
     #comment-status[data-kind="success"] { color: var(--green); }
@@ -148,13 +149,20 @@
     <dialog id="comment-dialog" aria-labelledby="comment-heading">
       <form id="comment-form" novalidate>
         <h2 id="comment-heading">Comment on <span id="comment-clause"></span></h2>
-        <p class="meta">Comments are moderated. Yours will appear on the Clause's public discussion page once it has been approved. Your name is optional; if you give it, it is published with your comment.</p>
-        <label for="comment-name">Your name (optional)</label>
-        <input id="comment-name" maxlength="80" autocomplete="name">
-        <label for="comment-text">Your comment</label>
-        <textarea id="comment-text" maxlength="4000" spellcheck="true"></textarea>
-        <p id="comment-count" class="meta">0 / 4000</p>
-        <div id="comment-turnstile"></div>
+        <div id="comment-entry">
+          <p class="meta">Comments are moderated. Yours will appear on the Clause's public discussion page once it has been approved. Your name is optional; if you give it, it is published with your comment.</p>
+          <label for="comment-name">Your name (optional)</label>
+          <input id="comment-name" maxlength="80" autocomplete="name">
+          <label for="comment-text">Your comment</label>
+          <textarea id="comment-text" maxlength="4000" spellcheck="true"></textarea>
+          <p id="comment-count" class="meta">0 / 4000</p>
+          <div id="comment-turnstile"></div>
+        </div>
+        <div id="comment-sent" hidden>
+          <p class="meta">Your comment, as sent:</p>
+          <blockquote id="comment-sent-text"></blockquote>
+          <p id="comment-sent-name" class="meta"></p>
+        </div>
         <p id="comment-status" role="status" aria-live="polite"></p>
         <div class="controls">
           <button id="comment-send" type="submit">Send comment</button>
@@ -699,6 +707,10 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const commentStatus = document.getElementById("comment-status");
     const commentSend = document.getElementById("comment-send");
     const commentClose = document.getElementById("comment-close");
+    const commentEntry = document.getElementById("comment-entry");
+    const commentSent = document.getElementById("comment-sent");
+    const commentSentText = document.getElementById("comment-sent-text");
+    const commentSentName = document.getElementById("comment-sent-name");
     let commentClause = null;
     let turnstileLoading = null;
     let turnstileWidget = null;
@@ -776,11 +788,20 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       });
     }
 
+    // Switches the dialog between writing a comment and showing the one just sent.
+    function showCommentEntry(entry) {
+      commentEntry.hidden = !entry;
+      commentSend.hidden = !entry;
+      commentSent.hidden = entry;
+    }
+
     async function openCommentDialog(clause, title) {
-      if (commentClause !== clause) {
+      // A draft is kept while the same Clause is reopened; a sent comment is not.
+      if (commentClause !== clause || !commentSent.hidden) {
         commentText.value = "";
         setCommentStatus("");
       }
+      showCommentEntry(true);
       commentClause = clause;
       commentClauseName.textContent = title;
       updateCommentControls();
@@ -819,8 +840,13 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || !result.ok) throw new Error(result.error || `Your comment could not be sent (error ${response.status}). Please try again later.`);
+        const name = commentName.value.trim();
+        commentSentText.textContent = commentText.value;
+        commentSentName.textContent = name ? `Sent as ${name}.` : "Sent without a name.";
         commentText.value = "";
+        showCommentEntry(false);
         setCommentStatus(result.message, "success");
+        commentClose.focus();
       } catch (error) {
         setCommentStatus(error instanceof TypeError
           ? "Could not reach the comments service. Check your connection and try again."
