@@ -71,6 +71,20 @@ The versioned Topic and Clause files are the source of truth. The assembled Cons
 
 The Master Record Index lists 19 Topics. See the [current status record](versions/current-status.md) for the development source and edition and adoption status.
 
+## Finding issues
+
+The [Issues](https://github.com/WPJS-Constitution/constitution/issues) list holds two kinds of issue, told apart by label:
+
+- **Comment discussions**, labelled `clause-discussion`: one per Clause, opened by the comments publisher, holding its approved member comments and moderator replies.
+- **Everything else**, such as defects labelled `bug`.
+
+In GitHub's issue search, `label:clause-discussion` shows only the discussions. The same filter with a minus in front, `-label:clause-discussion`, shows everything *except* them:
+
+- [Open comment discussions only](https://github.com/WPJS-Constitution/constitution/issues?q=is%3Aissue+is%3Aopen+label%3Aclause-discussion): `is:issue is:open label:clause-discussion`
+- [Open issues without the comment discussions](https://github.com/WPJS-Constitution/constitution/issues?q=is%3Aissue+is%3Aopen+-label%3Aclause-discussion): `is:issue is:open -label:clause-discussion`
+
+The minus works in front of any filter, for example `-label:bug`. Keep the `clause-discussion` label: the Builder and the comments publisher find the discussions by it.
+
 ## Review and approval
 
 The repository is public so stakeholders can read the work. Proposed changes are submitted through pull requests and reviewed before they become part of the current draft. Contributors use their own GitHub accounts so changes and reviews are attributable.
