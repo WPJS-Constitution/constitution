@@ -1,12 +1,16 @@
 // Validating a member's comment and turning it into a moderation issue.
 
-export const LIMITS = { comment: 4000, name: 80 };
+export const LIMITS = { comment: 4000, name: 80, contact: 100 };
 export const TURNSTILE_ACTION = "clause-comment";
 
 const CLAUSE_KEY = /^[2-9a-hjkmnp-z]{8}$/;
 const CLAUSE_LABEL = /^T\d+-C\d+$/;
 const SOURCE_REF = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const SOURCE_SHA = /^[0-9a-f]{40}$/;
+// An email address or a phone number; neither can hold a backtick, so the
+// contact sits safely in a code span on the private issue.
+const EMAIL = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+const PHONE = /^\+?[0-9 ()-]+$/;
 // Control characters other than tab and newline.
 const CONTROL = /[\u0000-\u0008\u000b-\u001f\u007f]/g;
 
@@ -38,7 +42,14 @@ export function validateSubmission(data) {
   if (/\n/.test(name)) throw new SubmissionError("The name must be on one line.");
   if (name.length > LIMITS.name) throw new SubmissionError(`The name is longer than ${LIMITS.name} characters.`);
 
-  return { clauseKey, clauseLabel, sourceRef, sourceSha, comment, name, turnstileToken };
+  const contact = requireString(data.contact ?? "", "contact").replace(CONTROL, "").trim();
+  if (contact.length > LIMITS.contact) throw new SubmissionError(`The contact is longer than ${LIMITS.contact} characters.`);
+  const digits = contact.replace(/\D/g, "").length;
+  if (contact && !EMAIL.test(contact) && !(PHONE.test(contact) && digits >= 9 && digits <= 15)) {
+    throw new SubmissionError("The contact must be an email address or a phone number.");
+  }
+
+  return { clauseKey, clauseLabel, sourceRef, sourceSha, comment, name, contact, turnstileToken };
 }
 
 export function readRegisterKeys(registerMarkdown) {
@@ -64,8 +75,10 @@ export function decodePayload(body) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+// The contact is written on the private issue only. It stays out of the payload,
+// which the publisher copies into the public discussion.
 export function formatIssue(submission, submittedAt) {
-  const { clauseKey, clauseLabel, sourceRef, sourceSha, comment, name } = submission;
+  const { clauseKey, clauseLabel, sourceRef, sourceSha, comment, name, contact } = submission;
   // A fence longer than any backtick run in the comment keeps it verbatim,
   // unrendered and free of working @mentions or links.
   const longestRun = Math.max(0, ...(comment.match(/`+/g) || []).map(run => run.length));
@@ -79,6 +92,7 @@ export function formatIssue(submission, submittedAt) {
       `**Read in:** \`${sourceRef}\` at commit \`${sourceSha}\``,
       `**Submitted:** ${submittedAt}`,
       `**Name:** ${name ? displayName(name) : "_not given_"}`,
+      `**Contact (private):** ${contact ? `\`${contact}\` (if this comment is rejected, tell them the reason; delete this line once it is decided)` : "_not given_"}`,
       "",
       "### Comment",
       "",

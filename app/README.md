@@ -16,7 +16,7 @@ The rendered Preview groups content into expandable Topic sections. The Markdown
 
 ## Member comments
 
-In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
+In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, an optional email address or mobile number, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. The contact is never published: it is shown only to moderators, so they can tell the member why a comment was not published. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
 
 The form links to the [moderation policy](moderation-policy.html), a standalone page in this folder that sets out what is always published and the only reasons a comment is not. Deploy it alongside `index.html`.
 

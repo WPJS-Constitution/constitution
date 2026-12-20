@@ -105,8 +105,8 @@ beforeEach(() => {
 });
 afterEach(() => { globalThis.fetch = realFetch; });
 
-function submit({ clauseKey = key(1), clauseLabel = "T01-C01", comment = "Please define \"member\".", name = "Jane", approved = true, user } = {}) {
-  const submission = validateSubmission({ clauseKey, clauseLabel, sourceRef: "main", sourceSha: SHA, comment, name, turnstileToken: "t" });
+function submit({ clauseKey = key(1), clauseLabel = "T01-C01", comment = "Please define \"member\".", name = "Jane", contact = "", approved = true, user } = {}) {
+  const submission = validateSubmission({ clauseKey, clauseLabel, sourceRef: "main", sourceSha: SHA, comment, name, contact, turnstileToken: "t" });
   const { title, body, labels } = formatIssue(submission, "2026-12-20T09:30:00Z");
   return github.issue(PRIVATE, { title, body, labels: approved ? [...labels, "approved"] : labels, ...(user ? { user: { login: user } } : {}) });
 }
@@ -146,6 +146,15 @@ test("the first approved comment on a Clause creates its locked discussion issue
   assert.equal(intake.state, "closed");
   assert.equal(intake.state_reason, "completed");
   assert.equal(intake.comments[0].body, `Published: ${comment.html_url}`);
+});
+
+test("a contact given for moderation is never published", async () => {
+  const intake = submit({ contact: "jane@example.co.za" });
+  assert.match(intake.body, /jane@example\.co\.za/);
+  assert.deepEqual(await run(), { published: [1], failed: [] });
+  const [comment] = publicIssues()[0].comments;
+  assert.equal(comment.body.includes("jane@example"), false);
+  assert.equal(JSON.stringify(decodePayload(comment.body)).includes("jane@example"), false);
 });
 
 test("later comments on the same Clause go to the same issue", async () => {
