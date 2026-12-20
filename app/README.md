@@ -20,6 +20,11 @@ In the Preview, every Clause heading has a **Comment** button. It opens a form w
 
 The form links to the [moderation policy](moderation-policy.html), a standalone page in this folder that sets out what is always published and the only reasons a comment is not. Deploy it alongside `index.html`.
 
+Next to **Comment**, two counters appear when they are above 0:
+
+- **x pending** counts the comments sent from this page that are awaiting moderation, and lists them. They are kept only in the page's memory: assembling again or leaving the page clears them, and the browser asks for confirmation before the page is left while there are any. The comments themselves are already filed; only the reminder is lost.
+- **x approved** counts the published comments on the Clause. After assembling, the Builder lists the `clause-discussion` issues in one GitHub call per 100 discussions and matches them to Clauses by key; opening the counter reads that discussion's comments and shows each name, date, edition and text in the Builder. Comments belong to the Clause key, so they are shown whichever edition is assembled. If the list cannot be read, the Constitution is still shown and the status says so.
+
 Comments can be sent only from an origin the Worker and the Turnstile widget allow: `https://rob.co.za` and, for local testing, `http://localhost`. Opened as a local file, the form says so and does not send. To test locally, serve this folder from IIS as the application `constitution` under the Default Web Site and open `http://localhost/constitution/`.
 
 ## Working assembly
