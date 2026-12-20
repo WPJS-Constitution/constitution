@@ -842,7 +842,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         if (!response.ok || !result.ok) throw new Error(result.error || `Your comment could not be sent (error ${response.status}). Please try again later.`);
         const name = commentName.value.trim();
         commentSentText.textContent = commentText.value;
-        commentSentName.textContent = name ? `Sent as ${name}.` : "Sent without a name.";
+        commentSentName.textContent = name ? `Sent as ${name}.` : "Sent anonymously.";
         commentText.value = "";
         showCommentEntry(false);
         setCommentStatus(result.message, "success");
