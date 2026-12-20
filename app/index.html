@@ -81,9 +81,14 @@
     #thread-body { padding: 22px 24px; }
     #thread-body h2 { margin-bottom: 6px; }
     #thread-list { list-style: none; margin: 14px 0; padding: 0; max-height: 60vh; overflow-y: auto; }
-    #thread-list li { margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid var(--line); background: #f6f8fa; }
-    #thread-list li.pending { border-left-color: #d9a441; }
-    #thread-list li.approved { border-left-color: var(--green); }
+    #thread-list > li { margin: 0 0 12px; padding: 10px 14px; border-left: 4px solid var(--line); background: #f6f8fa; }
+    #thread-list > li.pending { border-left-color: #d9a441; }
+    #thread-list > li.approved { border-left-color: var(--green); }
+    #thread-list > li.moderator { border-left-color: #6b3fa0; background: #f4effa; }
+    #thread-list > li.moderator > .thread-meta { color: #6b3fa0; font-weight: 600; }
+    #thread-list .thread-reply { overflow-wrap: anywhere; }
+    #thread-list .thread-reply > :first-child { margin-top: 0; }
+    #thread-list .thread-reply > :last-child { margin-bottom: 0; }
     #thread-list .thread-meta { margin: 0 0 6px; color: var(--muted); font-size: .9rem; }
     #thread-list .thread-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     #thread-status { min-height: 1.5em; color: var(--muted); }
@@ -331,6 +336,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     // discussions: key -> { number, count, comments (once read) }
     const pendingComments = new Map();
     const discussions = new Map();
+    // GitHub username (lower case) -> { name, since, until }, from app/moderators.md.
+    const moderators = new Map();
     // The Comment / pending / approved buttons under each clause heading, by key.
     const clauseActions = new Map();
 
@@ -340,6 +347,12 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     const TURNSTILE_SITE_KEY = "0x4AAAAAAG4EZIIZNE8CKgyj";
     const TURNSTILE_ACTION = "clause-comment";
+    // What the Constitution text and moderator replies may contain once rendered.
+    const SANITIZE_OPTIONS = {
+      USE_PROFILES: { html: true },
+      FORBID_TAGS: ["audio", "iframe", "img", "object", "script", "style", "video"],
+      FORBID_ATTR: ["style"]
+    };
 
     function setStatus(message, kind = "info") {
       statusElement.textContent = message;
@@ -592,6 +605,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       assembledSource = null;
       pendingComments.clear();
       discussions.clear();
+      moderators.clear();
       clauseActions.clear();
       setStatus("Preparing the selected Constitution source…");
 
@@ -688,16 +702,11 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         assembledClauses = clauseRecords;
         assembledSource = { ref: isNumberedEdition ? source.name : BRANCH, sha: source.sha };
         rawMarkdown.value = compiledMarkdown;
-        const sanitizeOptions = {
-          USE_PROFILES: { html: true },
-          FORBID_TAGS: ["audio", "iframe", "img", "object", "script", "style", "video"],
-          FORBID_ATTR: ["style"]
-        };
-        renderedOutput.innerHTML = DOMPurify.sanitize(renderTopicPreview(compiledMarkdown), sanitizeOptions);
+        renderedOutput.innerHTML = DOMPurify.sanitize(renderTopicPreview(compiledMarkdown), SANITIZE_OPTIONS);
         addCommentButtons();
         // A separate, fully expanded copy used only when printing, so the on-screen
         // preview (collapsed Topics, selected tab) is never touched by printing.
-        printOutput.innerHTML = DOMPurify.sanitize(marked.parse(compiledMarkdown, { gfm: true, breaks: false }), sanitizeOptions);
+        printOutput.innerHTML = DOMPurify.sanitize(marked.parse(compiledMarkdown, { gfm: true, breaks: false }), SANITIZE_OPTIONS);
         sourceMeta.textContent = `Built from ${isNumberedEdition ? `tag ${source.name}` : "main"} at ${source.sha}. ${topicCount} Topics and ${clauseCount} clauses.`;
         // Approved comments are extra: if GitHub cannot list them, the
         // Constitution is still shown and the status says so.
@@ -845,12 +854,31 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 
     // The comments publisher (comments-publisher/) keeps one public issue per
     // clause, labelled clause-discussion and naming the clause key in its body.
-    // Each approved comment on it is a comment by the publisher.
+    // Each approved comment on it is a comment by the publisher; the only other
+    // comments are replies by the moderators listed in app/moderators.md.
     const DISCUSSION_LABEL = "clause-discussion";
     const DISCUSSION_KEY_LINE = /^<!-- clause-key: ([2-9a-hjkmnp-z]{8}) -->$/m;
     const COMMENT_PAYLOAD_LINE = /^<!-- constitution-comment: ([A-Za-z0-9+/=]+) -->$/m;
+    const PUBLISHER_LOGIN = "publish-constitution-comment[bot]";
+    const MODERATORS_PATH = "app/moderators.md";
+    const MODERATOR_ROW = /^\|\s*([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)\s*\|\s*([^|]*?)\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*(\d{4}-\d{2}-\d{2})?\s*\|$/;
+
+    // The moderators table: a header row, a separator row, then one row per
+    // moderator. Rows are never removed; a former moderator has an Until date.
+    function readModerators(markdown) {
+      const rows = markdown.split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith("|"));
+      if (rows.length < 2 || !/^\|[\s:|-]+\|$/.test(rows[1])) throw new Error(`${MODERATORS_PATH} has no moderators table.`);
+      for (const row of rows.slice(2)) {
+        const match = MODERATOR_ROW.exec(row);
+        if (!match || !match[2]) throw new Error(`${MODERATORS_PATH} has a row that is not "| username | name | since | until |": ${row}`);
+        const login = match[1].toLowerCase();
+        if (moderators.has(login)) throw new Error(`${MODERATORS_PATH} lists ${match[1]} more than once.`);
+        moderators.set(login, { name: match[2], since: match[3], until: match[4] || null });
+      }
+    }
 
     async function loadDiscussions() {
+      readModerators(await fetchText(`${RAW_ROOT}/${BRANCH}/${MODERATORS_PATH}`, "the moderators list"));
       const issues = await fetchGitHubList(`/issues?labels=${DISCUSSION_LABEL}&state=all`, "the approved comments");
       for (const issue of issues) {
         const match = DISCUSSION_KEY_LINE.exec(issue.body || "");
@@ -860,11 +888,33 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       }
     }
 
-    function decodeCommentPayload(body, discussionNumber) {
-      const match = COMMENT_PAYLOAD_LINE.exec(body || "");
-      if (!match) throw new Error(`Discussion issue #${discussionNumber} has a comment that was not published through moderation.`);
-      const bytes = Uint8Array.from(atob(match[1]), character => character.charCodeAt(0));
-      return JSON.parse(new TextDecoder().decode(bytes));
+    // A discussion comment is either a member's comment posted by the publisher
+    // or a reply by a moderator who was listed on the day it was written.
+    function readDiscussionComment(comment, discussionNumber) {
+      if (comment.user.login === PUBLISHER_LOGIN) {
+        const match = COMMENT_PAYLOAD_LINE.exec(comment.body || "");
+        if (!match) throw new Error(`Discussion issue #${discussionNumber} has a comment by the publisher without its comment details.`);
+        const bytes = Uint8Array.from(atob(match[1]), character => character.charCodeAt(0));
+        return { kind: "approved", ...JSON.parse(new TextDecoder().decode(bytes)) };
+      }
+      const moderator = moderators.get(comment.user.login.toLowerCase());
+      const day = comment.created_at.slice(0, 10);
+      if (!moderator || day < moderator.since || (moderator.until && day > moderator.until)) {
+        throw new Error(`Discussion issue #${discussionNumber} has a comment by ${comment.user.login}, who was not a listed moderator on ${day}.`);
+      }
+      return { kind: "moderator", name: moderator.name, submittedAt: comment.created_at, body: comment.body || "" };
+    }
+
+    // Moderator replies may use Markdown, cleaned like the Constitution text.
+    function renderReply(markdown) {
+      const reply = document.createElement("div");
+      reply.className = "thread-reply";
+      reply.innerHTML = DOMPurify.sanitize(marked.parse(markdown, { gfm: true, breaks: true }), SANITIZE_OPTIONS);
+      for (const link of reply.querySelectorAll("a[href]")) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+      return reply;
     }
 
     function describeRef(ref) {
@@ -884,16 +934,23 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const threadStatus = document.getElementById("thread-status");
     const threadList = document.getElementById("thread-list");
 
-    function showThread(kind, entries) {
+    // Entries: { kind: pending | approved | moderator, meta, comment } where a
+    // moderator entry has its Markdown in comment. Member text is shown as typed.
+    function showThread(entries) {
       threadList.replaceChildren(...entries.map(entry => {
         const item = document.createElement("li");
-        item.className = kind;
+        item.className = entry.kind;
         const meta = document.createElement("p");
         meta.className = "thread-meta";
         meta.textContent = entry.meta;
-        const text = document.createElement("p");
-        text.className = "thread-text";
-        text.textContent = entry.comment;
+        let text;
+        if (entry.kind === "moderator") {
+          text = renderReply(entry.comment);
+        } else {
+          text = document.createElement("p");
+          text.className = "thread-text";
+          text.textContent = entry.comment;
+        }
         item.append(meta, text);
         return item;
       }));
@@ -908,7 +965,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 
       if (kind === "pending") {
         threadNote.textContent = "Sent from this page and awaiting moderation. Once approved, they appear under approved comments. This list is kept only until you assemble again or leave the page.";
-        showThread(kind, pendingComments.get(clause.key).map(entry => ({
+        showThread(pendingComments.get(clause.key).map(entry => ({
+          kind,
           meta: `${entry.name || "Anonymous"} · ${formatDate(entry.sentAt)} · awaiting moderation`,
           comment: entry.comment
         })));
@@ -921,13 +979,12 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         if (!discussion.comments) {
           threadStatus.textContent = "Reading the approved comments from the GitHub repository…";
           const comments = await fetchGitHubList(`/issues/${discussion.number}/comments`, "the approved comments");
-          discussion.comments = comments.map(comment => decodeCommentPayload(comment.body, discussion.number));
+          discussion.comments = comments.map(comment => readDiscussionComment(comment, discussion.number));
           threadStatus.textContent = "";
         }
-        showThread(kind, discussion.comments.map(payload => ({
-          meta: `${payload.name || "Anonymous"} · ${formatDate(payload.submittedAt)} · on ${describeRef(payload.sourceRef)}`,
-          comment: payload.comment
-        })));
+        showThread(discussion.comments.map(entry => entry.kind === "moderator"
+          ? { kind: entry.kind, meta: `${entry.name} · Moderator · ${formatDate(entry.submittedAt)}`, comment: entry.body }
+          : { kind: entry.kind, meta: `${entry.name || "Anonymous"} · ${formatDate(entry.submittedAt)} · on ${describeRef(entry.sourceRef)}`, comment: entry.comment }));
       } catch (error) {
         threadStatus.textContent = error.message;
         threadStatus.dataset.kind = "error";
