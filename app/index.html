@@ -98,7 +98,8 @@
     #comment-form { padding: 22px 24px; }
     #comment-form h2 { margin-bottom: 6px; }
     #comment-form label { display: block; margin: 14px 0 6px; font-weight: 650; }
-    #comment-name { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    #comment-name, #comment-contact { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    #comment-contact-hint { margin: 6px 0 0; }
     #comment-text { min-height: 170px; font: inherit; line-height: 1.5; background: white; }
     #comment-count { margin: 4px 0 12px; text-align: right; }
     #comment-turnstile { min-height: 65px; }
@@ -172,6 +173,9 @@
           <p class="meta">Comments are moderated. Yours will appear under the Clause's approved comments once it has been approved. Your name is optional; if you give it, it is published with your comment. <a href="moderation-policy.html" target="_blank" rel="noopener">Read the moderation policy</a>.</p>
           <label for="comment-name">Your name (optional)</label>
           <input id="comment-name" maxlength="80" autocomplete="name">
+          <label for="comment-contact">Your email or mobile number (optional, never published)</label>
+          <input id="comment-contact" maxlength="100" autocomplete="email" aria-describedby="comment-contact-hint">
+          <p id="comment-contact-hint" class="meta">Fill this in only if you would like to be told if your comment is not published, and why. Only the moderators see it. If you leave it empty, a comment that is not published simply won't appear. If you are under 18, give your own details only with a parent's or guardian's permission, or give theirs instead.</p>
           <label for="comment-text">Your comment</label>
           <textarea id="comment-text" maxlength="4000" spellcheck="true"></textarea>
           <p id="comment-count" class="meta">0 / 4000</p>
@@ -758,6 +762,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const commentForm = document.getElementById("comment-form");
     const commentClauseName = document.getElementById("comment-clause");
     const commentName = document.getElementById("comment-name");
+    const commentContact = document.getElementById("comment-contact");
     const commentText = document.getElementById("comment-text");
     const commentCount = document.getElementById("comment-count");
     const commentStatus = document.getElementById("comment-status");
@@ -1081,6 +1086,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
             sourceSha: assembledSource.sha,
             comment: commentText.value,
             name: commentName.value,
+            contact: commentContact.value,
             turnstileToken
           })
         });
@@ -1091,7 +1097,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         pendingComments.get(commentClause.key).push({ name, comment: commentText.value, sentAt: new Date() });
         updateClauseActions(commentClause);
         commentSentText.textContent = commentText.value;
-        commentSentName.textContent = name ? `Sent as ${name}.` : "Sent anonymously.";
+        const contact = commentContact.value.trim();
+        commentSentName.textContent = (name ? `Sent as ${name}.` : "Sent anonymously.")
+          + (contact ? ` If it is not published, a moderator will tell you why at ${contact}.` : "");
         commentText.value = "";
         showCommentEntry(false);
         setCommentStatus(result.message, "success");
