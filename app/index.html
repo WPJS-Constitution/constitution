@@ -185,6 +185,7 @@
           <p class="meta">Your comment, as sent:</p>
           <blockquote id="comment-sent-text"></blockquote>
           <p id="comment-sent-name" class="meta"></p>
+          <p class="meta">Your Pending comment shows on this page until you reload or assemble again. It is not lost: you will have to wait until it is Approved to see it again.</p>
         </div>
         <p id="comment-status" role="status" aria-live="polite"></p>
         <div class="controls">
@@ -969,7 +970,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       threadDialog.showModal();
 
       if (kind === "pending") {
-        threadNote.textContent = "Sent from this page and awaiting moderation. Once approved, they appear under approved comments. This list is kept only until you assemble again or leave the page.";
+        threadNote.textContent = "Sent from this page and awaiting moderation. Once approved, they appear under approved comments. This list shows only until you reload or assemble again; the comments are not lost.";
         showThread(pendingComments.get(clause.key).map(entry => ({
           kind,
           meta: `${entry.name || "Anonymous"} · ${formatDate(entry.sentAt)} · awaiting moderation`,
@@ -997,11 +998,6 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     }
 
     document.getElementById("thread-close").addEventListener("click", () => threadDialog.close());
-
-    // Pending comments are kept only in this page, so warn before it is left.
-    window.addEventListener("beforeunload", event => {
-      if (pendingComments.size) event.preventDefault();
-    });
 
     function loadTurnstile() {
       turnstileLoading ??= new Promise((resolve, reject) => {
