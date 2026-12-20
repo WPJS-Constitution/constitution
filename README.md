@@ -38,7 +38,11 @@ Every outcome needs Topic-level development, consistency review, and the require
 
 ## Clause keys
 
-- [Clause Keys](clause-keys.md): the permanent hidden key each Clause carries, its register and the automated checks on every pull request.
+A permanent, hidden Clause key identifies a Clause independently of its sequential Clause Label (its position). The GitHub App-backed automation assigns keys to genuinely new or substantively replaced Clauses during the pull request process, records issued keys and validates the result. Existing Clauses retain their keys through renumbering and snapshots, so stakeholder Comments stay linked to the same Clause. Contributors must never allocate keys or manually edit the register.
+
+- [Mandatory repository instructions](AGENTS.md) — rules for contributors and AI agents.
+- [Clause identification and numbering](docs/clause-identification.md) — implemented automation, validation, review and recovery.
+- [Clause Keys](clause-keys.md) — original specification and implementation design; the mandatory instructions govern contributor conduct.
 
 ## Repository guide
 

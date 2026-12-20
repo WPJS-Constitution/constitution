@@ -18,7 +18,7 @@ The versioned Topic and Clause files are the source of truth. The assembled Cons
 
 **Adopt to confer authority.**
 
-Each Topic has a stable Topic ID. Each Clause has its own Markdown file within the relevant Topic snapshot and a Clause Label, such as T03-C09. Within each Topic, Labels run from C01 without gaps, and Clauses are renumbered to keep them so. Each Clause file also carries a permanent clause key, assigned automatically when the Clause is introduced. A Clause keeps its key while it keeps its essential constitutional meaning, whatever changes to its Label, wording, title, Topic or position; a substantively replaced Clause is a new Clause with a new key. Keys are never changed or reused. Whether a Clause's identity survives an amendment is decided in pull request review. The [Clause Keys](clause-keys.md) specification sets out the rules and their automated checks. The Master Record Index (MRI) records Topic order, current working snapshot, latest numbered version and changes since that version.
+Each Topic has a stable Topic ID. Each Clause has its own Markdown file within the relevant Topic snapshot. Its visible Clause Label (such as T03-C09) identifies its position; Labels run sequentially from C01 without gaps or repetitions. The Topic index lists every Clause exactly once in numerical order, and filename, heading and index entry agree. The permanent Clause key, allocated exclusively by the GitHub App-backed automation during pull request processing, identifies the Clause independently of its Label. Renumbering, rewording, retitling, moving and carrying the same Clause into a snapshot preserve its key line exactly. A genuinely new or substantively replaced Clause has no key line until automation assigns one. Removed Clauses leave their issued keys in the append-only register, never to be reused. Consult the owner when identity is uncertain. Never manually generate, assign or modify a key line or edit the key register; removing a copied key from a new Clause or removing the key of an approved substantive replacement is required. The [mandatory repository instructions](AGENTS.md) govern contributor conduct; [Clause identification and numbering](docs/clause-identification.md) describes the implementation and review process. The Master Record Index (MRI) records Topic order, current working snapshot, latest numbered version and changes since that version.
 
 ## 3. BASE, MASTER and numbered editions
 
@@ -35,7 +35,7 @@ MASTER is an explicit directory within each Topic, independent of the repository
 
 Every founding Topic begins with BASE. Wording and structure from previous constitutions do not carry over automatically. During this phase, amendments are made to BASE through reviewed pull requests. Git records individual revisions; a new numbered snapshot is not needed for every change.
 
-When the founding material warrants a first edition for use, establish that edition by recording a complete snapshot of every Topic from BASE. Initialise MASTER for each Topic from that numbered snapshot. Preserve BASE as the founding record and preserve the numbered snapshots unchanged.
+When the founding material warrants a first edition for use, establish that edition by recording a complete snapshot of every Topic from BASE. Initialise MASTER for each Topic from that numbered snapshot. Preserve BASE as the founding record and preserve the numbered snapshots unchanged. Copy existing Clause key lines exactly into V1 and MASTER, alongside their Clause files: creating a snapshot is not creating new Clause identities.
 
 Number editions sequentially, starting at V1, followed by V2, V3 and so on. Use the matching directory names for every Topic included in an edition. Do not create MASTER directories during founding development; initialise them only when V1 is established.
 
@@ -78,7 +78,7 @@ MASTER is the permanent working source for subsequent editions. Every subsequent
 
 Creating a numbered snapshot does not require creating a new MASTER directory. The existing MASTER continues from the material just recorded in that edition.
 
-A new Topic begins with BASE, with its Constitutional Rationale recorded by Topic and Clause reference. When it first enters a numbered edition, create its matching numbered snapshot and initialise MASTER. Earlier editions remain unchanged. The same founding workflow applies regardless of when a Topic is introduced.
+A new Topic begins with BASE, with its Constitutional Rationale recorded by Topic and Clause reference. When it first enters a numbered edition, create its matching numbered snapshot and initialise MASTER. Earlier editions remain unchanged. Every Clause carried forward retains its existing key line exactly; only a genuinely new or substantively replaced Clause is left keyless for allocation. The same founding workflow applies regardless of when a Topic is introduced.
 
 ## 6. Branching and review
 
@@ -112,7 +112,7 @@ Branches may be developed and merged independently when compatible. Contributors
 
 Maintain separate conversations for deliberation and implementation. Chat is used to explore constitutional requirements, debate principles, refine wording and agree changes. Work is used to implement agreed changes in the repository, create branches, verify results and prepare pull requests. This separation keeps implementation focused and avoids unnecessary repetition of deliberation in Work.
 
-Provide Work with a self-contained plain-text instruction in a copyable code block under a clear task heading, beginning with `INSTRUCTION:`. Include agreed wording, scope, implementation constraints and verification requirements. Do not transfer unresolved deliberations into Work; return substantive questions to Chat. Contributors are not required to use ChatGPT: the same review and versioning rules apply regardless of development tools.
+Provide Work with a self-contained plain-text instruction in a copyable code block under a clear task heading, beginning with `INSTRUCTION:`. Include agreed wording, scope, implementation constraints and verification requirements. Read and include the mandatory Clause identity and numbering rules from [AGENTS.md](AGENTS.md) in every instruction that creates or changes Clause files. Do not transfer unresolved deliberations into Work; return substantive questions to Chat. Contributors are not required to use ChatGPT: the same review and versioning rules apply regardless of development tools.
 
 ### Development and review cycle
 
@@ -120,10 +120,12 @@ Provide Work with a self-contained plain-text instruction in a copyable code blo
 2. Discuss and deliberate in Chat, agree wording and record significant reasoning in Constitutional Rationale where appropriate.
 3. Prepare a self-contained Work instruction beginning with `INSTRUCTION:`.
 4. Implement the agreed change on a separate Git branch against BASE during founding development or MASTER thereafter.
-5. Update relevant indexes and development records, verify Clause references and verify that the working Constitution assembles correctly.
-6. Open a pull request, including the proposed merge Message and Extended Description, for review and approval.
-7. Merge the reviewed change into the repository's default branch.
-8. Review the resulting working Constitution and continue developing.
+5. Update relevant indexes and development records (never the key register by hand); check sequential Labels, filenames, headings, index order, affected references and the working assembly. Keep existing key lines exactly; leave new or approved replacement Clauses keyless.
+6. Open a pull request, including the proposed merge Message and Extended Description, for review and approval. Explain the identity of each changed Clause: retained, new, removed or substantively replaced.
+7. Allow the App-backed assignment workflow to allocate keys and append register rows where needed. Review the App's commit and the validation and tests results at the current branch head. Inspect the key change report for intended retentions, relabellings, new keys and inactive keys; refer uncertain identity or recovery cases to the owner. A clean check does not replace semantic review.
+8. Update a branch carrying App commits by merging the default branch rather than rebasing; preserve provenance and let automation revalidate. Resolve register conflicts only with the approved automated procedure under maintainer direction. Do not manually edit the register. Use a merge commit for a pull request that allocates keys.
+9. After review and owner approval, merge the change into the repository's default branch.
+10. Review the resulting working Constitution and continue developing.
 
 Each meaningful check-in explains why the change is being made and what changed. Repository architecture changes and constitutional content changes should be separate pull requests. Constitutional Rationale is organised by Topic and Clause reference, and is excluded from the Constitution.
 
@@ -131,7 +133,7 @@ Each meaningful check-in explains why the change is being made and what changed.
 
 Topics are permanent, continuously evolving components of the Constitution. They are never closed and do not require reopening. Constitutional development is version-driven, not time-driven: a date is metadata, not a version trigger.
 
-When sufficient changes warrant a new edition for use, assign the next Constitution version number and take a complete snapshot of every included Topic from MASTER (or BASE for a Topic entering its first edition). Assign that same number to every Topic snapshot and assemble the numbered Constitution. Topics whose wording has not changed are carried forward unchanged and identified as such. The edition index records the included Topics in constitutional order; the edition number identifies their matching snapshots.
+When sufficient changes warrant a new edition for use, assign the next Constitution version number and take a complete snapshot of every included Topic from MASTER (or BASE for a Topic entering its first edition). Assign that same number to every Topic snapshot and assemble the numbered Constitution. Topics whose wording has not changed are carried forward unchanged and identified as such. Preserve every carried Clause's key line exactly, even when its Label has changed in the new working edition. The edition index records the included Topics in constitutional order; the edition number identifies their matching snapshots.
 
 For example, Constitution V2 contains every included Topic at V2, regardless of whether its wording changed since V1. No mixed-version mapping is necessary. Capture the edition from one consistent repository revision so that concurrent changes cannot produce an inconsistent collection of snapshots.
 
@@ -182,16 +184,18 @@ MASTER continues developing independently. V2 remains authoritative unless and u
 ## 10. Repository records and controls
 
 - `README.md`: repository overview and navigation; links to this workflow.
+- `AGENTS.md`: mandatory rules for all contributors and AI agents.
+- `docs/clause-identification.md`: technical documentation of the implemented Clause identification and numbering system.
 - `versioning.md`: authoritative versioning workflow once approved for the repository.
 - `design-principles.md`: project-wide design principles.
 - `topics/`: BASE, MASTER and numbered Topic snapshots.
 - `register/master-record-index.md`: current Topic order, working snapshots, latest numbered versions and changes since those versions.
-- `register/clause-keys.md`: every clause key ever issued.
+- `register/clause-keys.md`: the automation-maintained, append-only register of every Clause key ever issued; contributors must never edit it manually.
 - `versions/`: edition indexes, edition records and the authoritative current adopted edition designation in `versions/current-status.md`.
 - `rationale/`: supporting constitutional reasoning and examples, excluded from the Constitution.
 - `app/`: assembly and presentation application.
 - `scripts/` and `tests/`: repository automation and its tests.
-- `clause-keys.md`: the clause key specification.
+- `clause-keys.md`: the original Clause key specification and implementation design. Contributor recovery is governed by `AGENTS.md` and the current technical documentation; the earlier manual recovery guidance is not permission to edit key lines or register rows.
 
 Edition creation must verify snapshot completeness, clause keys and sequential Clause Labels, Topic ordering, references, carry-forward status and reproducible assembly. Historical numbered snapshots must not be changed during ordinary development. The MRI and current status records must be updated when new editions or working snapshots are established.
 
