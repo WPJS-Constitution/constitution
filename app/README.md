@@ -18,7 +18,7 @@ The rendered Preview groups content into expandable Topic sections. The Markdown
 
 In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
 
-Comments can be sent only from an origin the Worker and the Turnstile widget allow: `https://rob.co.za` and, for local testing, `https://localhost`. Opened as a local file, the form says so and does not send. To test locally, serve this folder from IIS as the application `constitution` under the Default Web Site and open `https://localhost/constitution/`.
+Comments can be sent only from an origin the Worker and the Turnstile widget allow: `https://rob.co.za` and, for local testing, `http://localhost`. Opened as a local file, the form says so and does not send. To test locally, serve this folder from IIS as the application `constitution` under the Default Web Site and open `http://localhost/constitution/`.
 
 ## Working assembly
 
