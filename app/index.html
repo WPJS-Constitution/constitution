@@ -164,7 +164,7 @@
       <form id="comment-form" novalidate>
         <h2 id="comment-heading">Comment on <span id="comment-clause"></span></h2>
         <div id="comment-entry">
-          <p class="meta">Comments are moderated. Yours will appear on the Clause's public discussion page once it has been approved. Your name is optional; if you give it, it is published with your comment.</p>
+          <p class="meta">Comments are moderated. Yours will appear under the Clause's approved comments once it has been approved. Your name is optional; if you give it, it is published with your comment.</p>
           <label for="comment-name">Your name (optional)</label>
           <input id="comment-name" maxlength="80" autocomplete="name">
           <label for="comment-text">Your comment</label>
@@ -192,7 +192,6 @@
         <p id="thread-status" role="status" aria-live="polite"></p>
         <ul id="thread-list"></ul>
         <div class="controls">
-          <a id="thread-link" target="_blank" rel="noopener" hidden>View the discussion on GitHub</a>
           <button id="thread-close" class="secondary" type="button">Close</button>
         </div>
       </div>
@@ -329,7 +328,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     // Comments by clause key, for the current assembly only: both are cleared
     // when assembling. Pending ones live only in this page's memory.
     // pendingComments: key -> [{ name, comment, sentAt }]
-    // discussions: key -> { number, url, count, comments (once read) }
+    // discussions: key -> { number, count, comments (once read) }
     const pendingComments = new Map();
     const discussions = new Map();
     // The Comment / pending / approved buttons under each clause heading, by key.
@@ -857,7 +856,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         const match = DISCUSSION_KEY_LINE.exec(issue.body || "");
         if (!match) throw new Error(`Discussion issue #${issue.number} does not name a clause key.`);
         if (discussions.has(match[1])) throw new Error(`Clause key ${match[1]} has more than one discussion issue.`);
-        discussions.set(match[1], { number: issue.number, url: issue.html_url, count: issue.comments, comments: null });
+        discussions.set(match[1], { number: issue.number, count: issue.comments, comments: null });
       }
     }
 
@@ -884,7 +883,6 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const threadNote = document.getElementById("thread-note");
     const threadStatus = document.getElementById("thread-status");
     const threadList = document.getElementById("thread-list");
-    const threadLink = document.getElementById("thread-link");
 
     function showThread(kind, entries) {
       threadList.replaceChildren(...entries.map(entry => {
@@ -906,7 +904,6 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       threadStatus.textContent = "";
       threadStatus.dataset.kind = "info";
       threadList.replaceChildren();
-      threadLink.hidden = true;
       threadDialog.showModal();
 
       if (kind === "pending") {
@@ -920,8 +917,6 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 
       const discussion = discussions.get(clause.key);
       threadNote.textContent = "Comments follow the clause through every edition; each shows the edition it was made on.";
-      threadLink.href = discussion.url;
-      threadLink.hidden = false;
       try {
         if (!discussion.comments) {
           threadStatus.textContent = "Reading the approved comments from the GitHub repository…";
