@@ -18,6 +18,8 @@ The rendered Preview groups content into expandable Topic sections. The Markdown
 
 In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
 
+The form links to the [moderation policy](moderation-policy.html), a standalone page in this folder that sets out what is always published and the only reasons a comment is not. Deploy it alongside `index.html`.
+
 Next to **Comment**, two counters appear when they are above 0:
 
 - **x pending** counts the comments sent from this page that are awaiting moderation, and lists them. They are kept only in the page's memory: assembling again or leaving the page clears them, and the browser asks for confirmation before the page is left while there are any. The comments themselves are already filed; only the reminder is lost.
