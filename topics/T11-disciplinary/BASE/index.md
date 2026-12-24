@@ -33,3 +33,7 @@ Set out when a party may ask for a Disciplinary after Remediation, how the panel
 - The Appointer is part of the [T12 Appeals process](../../T12-appeals/BASE/index.md).
 - A former Clause on filling a vacant seat was retired. The remaining Clauses were renumbered to run without gaps.
 - Clauses on how the Disciplinary hearing works are still to be drafted.
+
+## Constitutional Rationale
+
+- [Reciprocal Accountability and Independent Dispute Resolution](../../../rationale/T09-the-disciplinary-process.md)

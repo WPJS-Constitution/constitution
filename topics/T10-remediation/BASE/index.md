@@ -20,3 +20,7 @@ Set out how WPJS gives the parties an opportunity to resolve the matter and reco
 - [T10-C07 — What an agreement must record](T10-C07-remediation-agreement.md)
 - [T10-C08 — Basis for the next step](T10-C08-basis-for-next-step.md)
 - [T10-C09 — Giving each party a written record](T10-C09-copies-of-record.md)
+
+## Constitutional Rationale
+
+- [Reciprocal Accountability and Independent Dispute Resolution](../../../rationale/T09-the-disciplinary-process.md)
