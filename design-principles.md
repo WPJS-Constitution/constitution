@@ -64,3 +64,27 @@ Minimise financial, logistical and administrative barriers to democratic partici
 ## Democracy is practised through engagement.
 
 The response to inadequate democratic participation is to improve engagement with the Constituency, not to impose arbitrary deadlines or otherwise circumvent democratic participation.
+
+## Members decide. Governance safeguards. Operations delivers.
+
+Establish clear, independent constitutional mandates.
+
+## Authority follows accountability.
+
+Those responsible for outcomes must have appropriate authority and remain accountable for its exercise.
+
+## Build capability, not bureaucracy.
+
+Expand the ability to deliver without unnecessarily expanding organisational structures.
+
+## Capacity must be demonstrated, not granted.
+
+Establish organisational capability through evidence rather than discretionary permission.
+
+## Failure is not necessarily Failure to Perform.
+
+Encourage responsible initiative, creativity, learning and remediation.
+
+## You don't know if you don't measure.
+
+Establish evidence-based accountability, organisational learning and informed Member judgement.
