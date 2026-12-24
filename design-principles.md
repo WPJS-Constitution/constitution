@@ -88,3 +88,31 @@ Encourage responsible initiative, creativity, learning and remediation.
 ## You don't know if you don't measure.
 
 Establish evidence-based accountability, organisational learning and informed Member judgement.
+
+## Disagreement is not misconduct.
+
+Legitimate challenges and differences of opinion must not automatically become disciplinary matters.
+
+## Resolution before adjudication.
+
+Seek constructive resolution before formal independent determination.
+
+## WPJS cannot be the final arbiter of its own actions.
+
+Preserve meaningful independent review.
+
+## Review does not transfer authority.
+
+Correct improper exercises of authority without unnecessarily displacing constitutional mandates.
+
+## Justice must be accessible.
+
+Procedural complexity and financial resources should not prevent legitimate challenges.
+
+## Safeguarding is not a Membership benefit.
+
+Protect junior players irrespective of Membership status.
+
+## Protective action is not a disciplinary sanction.
+
+Preserve the distinction between protecting welfare and responding to an established breach.
