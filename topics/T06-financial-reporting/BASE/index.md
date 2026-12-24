@@ -40,7 +40,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - The draft Annual Financial Report is sent with the AGM notice. The final financial figures are presented at the AGM and included in the final report; the AGM does not vote on it.
 - Every financial report must be available digitally to every member.
 - T06-C10 records the current audit intention only. Its wording and scope must be refined after consultation with accounting officials.
-- Membership fees contribute to WPJS’s costs, including fixed costs such as external audit and reliable, monitored email delivery. Fee setting and budgeting remain under T04; this Topic reports the resulting income and expenditure. No fee is presumed to be ring-fenced for a particular cost.
+- Membership fees are ring-fenced for costs directly attributable to Membership administration, in accordance with [T13-C24](../../T13-membership/BASE/T13-C24-membership-fees.md) and [T13-C25](../../T13-membership/BASE/T13-C25-determination-of-membership-fees.md). They are not a general revenue mechanism for funding other WPJS activities. T06 governs the reporting of the resulting income and expenditure. See the [T13 Constitutional Rationale](../../../rationale/T13-membership.md).
 - Policy may describe reporting methods, but must not weaken or waive requirements in this Topic.
 
 ## Open design questions
@@ -56,3 +56,7 @@ These questions do not prevent this BASE from recording the agreed starting prin
 ## Change record
 
 The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.
+
+## Constitutional Rationale
+
+- [T06 — Financial Reporting](../../../rationale/T06-financial-reporting.md)
