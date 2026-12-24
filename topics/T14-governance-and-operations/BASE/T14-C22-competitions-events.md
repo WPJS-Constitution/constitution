@@ -1,4 +1,5 @@
 # T14-C22 — Competitions & Events
+<!-- clause-key: dzmqjja3 -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T14-C17 — Operations Team composition and elections
+<!-- clause-key: hdg55vj7 -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T14-C24 — Operational autonomy and constructive challenge
+<!-- clause-key: 3y9mk7ff -->
 
 **Status:** Proposed
 

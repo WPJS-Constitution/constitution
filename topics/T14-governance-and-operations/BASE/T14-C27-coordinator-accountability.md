@@ -1,4 +1,5 @@
 # T14-C27 — Coordinator accountability upon removal
+<!-- clause-key: bvtqmpzk -->
 
 **Status:** Proposed
 

@@ -1,4 +1,5 @@
 # T14-C07 — Governance Panel composition and consensus
+<!-- clause-key: vcv4bxz5 -->
 
 **Status:** Proposed
 
