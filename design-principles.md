@@ -16,3 +16,27 @@ Its current applications include:
 - A **Needs Work** vote gives members a way to call for change and requires a reason to be shown on the voting dashboard.
 
 These applications are developing in the Meetings and Voting Topics and may be refined as those Topics evolve.
+
+## Junior squash is the purpose. WPJS is the vehicle.
+
+The organisation exists to serve and advance junior squash.
+
+## Juniors are not mini adults.
+
+Constitutional and operational decisions must recognise the developmental characteristics of children and adolescents.
+
+## Development informs decision-making.
+
+Consider the developmental consequences of decisions affecting junior players.
+
+## Custodianship, not ownership.
+
+Officials are temporary custodians of the organisation, its authority and its assets.
+
+## Leadership serves.
+
+Authority exists to facilitate the delivery of responsibilities in service of the community.
+
+## The Constitution is a framework, not an operational manual.
+
+Establish enduring responsibilities, boundaries and safeguards while allowing flexibility in delivery.
