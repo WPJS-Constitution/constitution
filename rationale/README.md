@@ -17,4 +17,5 @@ Constitutional Rationale is supporting documentation. It does not establish cons
 - [T09 — The Disciplinary Process](T09-the-disciplinary-process.md)
 - [T13 — Membership](T13-membership.md)
 - [T14 — Governance and Operations](T14-governance-and-operations.md)
+- [T15 — Safeguarding and Player Welfare](T15-safeguarding-and-player-welfare.md)
 - [T18 — Dissolution and Succession](T18-dissolution-and-succession.md)
