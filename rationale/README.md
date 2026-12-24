@@ -2,7 +2,7 @@
 
 Constitutional Rationale preserves the intention, reasoning, design decisions and practical examples behind constitutional provisions. It helps members, office-bearers and those responsible for interpreting and developing the Constitution understand why provisions were drafted as they were.
 
-Use one Markdown document per Topic with material to record. Name it using the Topic ID and directory name, and link to the Topic index and the relevant Clause IDs. When incorporating an existing drafting note, preserve its content and update its links so readers can find the maintained record.
+Use one Markdown document per Topic with material to record. Name it using the Topic ID and directory name, and link to the Topic index and the relevant Clause IDs. When incorporating an existing drafting note, preserve its content and update its links so readers can find the maintained record. Every Topic covered by a Rationale document must link to it from its own Topic index in a `## Constitutional Rationale` section (one link per Topic; a Topic has at most one Rationale document, but several Topics may share one); the Constitution Assembler shows a Topic's Rationale button only when that link is present.
 
 Constitutional Rationale is supporting documentation. It does not establish constitutional rules, confer authority or override the Constitution. It sits outside the BASE snapshots and the assembled Constitution.
 

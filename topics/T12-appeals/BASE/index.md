@@ -29,3 +29,7 @@
 - [T12-C20 — Cap on the family’s contribution](T12-C20-family-contribution-cap.md)
 - [T12-C21 — What the appeal panel decides](T12-C21-appeal-powers.md)
 - [T12-C22 — What follows when a ruling is set aside](T12-C22-effect-of-setting-aside.md)
+
+## Constitutional Rationale
+
+- [Reciprocal Accountability and Independent Dispute Resolution](../../../rationale/T09-the-disciplinary-process.md)
