@@ -116,3 +116,27 @@ Protect junior players irrespective of Membership status.
 ## Protective action is not a disciplinary sanction.
 
 Preserve the distinction between protecting welfare and responding to an established breach.
+
+## Financial control must enable responsible delivery.
+
+Protect financial resources without unnecessarily obstructing authorised activities.
+
+## Fees must be calculated, not guessed.
+
+Establish a transparent financial basis for every fee.
+
+## Every cent accounted for.
+
+Ensure financial resources can be fully accounted for.
+
+## Transparency should not depend on asking.
+
+Provide proactive, accessible information to support democratic accountability.
+
+## The responsibility to account rests with the custodian.
+
+Those entrusted with organisational resources must account for their management and use.
+
+## An asset's significance is not measured solely in money.
+
+Protect organisational capability, identity and continuity as well as financial value.
