@@ -38,6 +38,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 
 ## Open design questions
 
+- Establish electoral administration and initiation procedures for the elections and ratifications in T14 without altering voting eligibility, mathematics or Member authority.
+
 - Who can inspect the voter roll, and whether it is available only to members or more widely.
 - Whether members can see which people have voted, separately from the anonymous live count.
 - How members can remind others to vote without exposing contact details or ballot choices.

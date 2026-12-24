@@ -5,4 +5,4 @@
 
 Members decide. Governance safeguards. Operations delivers.
 
-This Topic establishes the separate Governance and Operations bodies, their mandates, elections, collective decision-making, continuity and accountability to Members.
+This Topic establishes the Governance Panel and Operations Team, their separate mandates, elections and appointments, decision-making, functional accountability, capacity and continuity.

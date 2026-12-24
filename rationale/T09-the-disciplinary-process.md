@@ -8,6 +8,8 @@ Should either party have valid grounds to challenge that ruling, they may reques
 
 WPJS is subject to the Constitution, not above it, and cannot be the final arbiter of a dispute concerning its own actions.
 
+The Governance Panel and Operations Team may invoke this Framework reciprocally (T14-C16). The Failure to Perform safeguards (T14-C26 and T14-C27) require Remediation, independent determination of grounds and a Member decision before involuntary removal; an operational removal also requires examination of the Coordinator's accountability with notice and opportunity to respond, not automatic removal.
+
 ## Underlying design principles
 
 1. **Reciprocal accountability**  

@@ -43,8 +43,8 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 ## Open design questions
 
 - Which decisions are reserved to the Constituency, which are delegated to Governance, and which are delegated to Operations.
-- Develop the election and replacement procedures identified in T14.
-- How the Constituency may initiate accountability or removal of a role holder, including one selected rather than directly elected.
+- Develop remaining detailed electoral and replacement administration identified in T14.
+- Implementation of the Failure to Perform framework in T14-C26, including initiating and administering a Member removal ballot after independent grounds are established.
 - Who hears an independent review, how independence is secured, and what outcomes the reviewer may order.
 - Which decisions are significant enough to require a record, and how those records are made available while protecting privacy and children.
 

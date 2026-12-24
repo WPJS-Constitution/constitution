@@ -240,8 +240,8 @@ The Constitution establishes the rules and safeguards. The Representation Policy
 
 - Admission of qualifying Families is automatic.
 - Institutional admission requires validation of qualification and representation.
-- The Committee validates applications against the Constitution. Qualifying applicants must be admitted.
-- The Committee cannot choose its own electorate.
+- WPJS validates applications against the Constitution. Qualifying applicants must be admitted.
+- WPJS cannot choose its own electorate.
 - Refusals must be supported by written constitutional reasons.
 - A previous refusal cannot prejudice a subsequent Membership application.
 - Applicants must have access to independent dispute resolution when challenging a refusal.
@@ -258,7 +258,7 @@ The Constitution establishes the rules and safeguards. The Representation Policy
 - Membership fees require Constituency approval.
 - Non-payment does not prevent admission or renewal.
 - Non-payment does not affect other Membership rights.
-- Payment activates voting rights without discretionary approval by the Committee.
+- Payment activates voting rights without discretionary approval by any officeholder or body.
 - No hardship assessment, discretionary waiver or differentiated pricing mechanism is required.
 - Payment during a Membership term enables participation in subsequent ballots.
 
@@ -304,7 +304,7 @@ These figures assume a hypothetical Constituency of 430 Members, all paying the 
 |---|---|---|
 | Confirm continued qualification | Automatically where possible | Required |
 | Confirm or revise Representation Matrix | Not applicable | Required |
-| Committee validation | No | Yes |
+| WPJS validation | No | Yes |
 | Pay annual fee to activate voting rights | Yes | Yes |
 
 ## Membership continuity and cessation
@@ -317,7 +317,7 @@ WPJS may address misconduct through the established Disciplinary Process but may
 
 | Circumstance | Outcome |
 |---|---|
-| A Member repeatedly challenges the Committee | Membership continues |
+| A Member repeatedly challenges WPJS | Membership continues |
 | A Member is found guilty of misconduct | Appropriate sanctions may apply, but Membership continues |
 | A Member fails to pay their Membership fee | Membership continues without voting rights |
 | A Family's last junior player stops playing squash | Membership continues until the end of the term |

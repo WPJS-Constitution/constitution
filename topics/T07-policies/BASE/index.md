@@ -14,10 +14,10 @@ This BASE records the starting principles for Policies: what they are for, who p
 - [T07-C01 — Purpose of Policies](T07-C01-purpose.md)
 - [T07-C02 — Policies must follow the Constitution](T07-C02-constitutional-limits.md)
 - [T07-C03 — Governance prepares Policy proposals](T07-C03-governance-proposals.md)
-- [T07-C04 — Operations may draft operational Policies](T07-C04-operational-policy-drafts.md)
+- [T07-C04 — The Operations Team may draft operational Policies](T07-C04-operational-policy-drafts.md)
 - [T07-C05 — New Policies need a member vote](T07-C05-new-policy-approval.md)
 - [T07-C06 — Policies apply for a term](T07-C06-term-of-effect.md)
-- [T07-C07 — Every new governing body reviews Policies](T07-C07-transition-review.md)
+- [T07-C07 — Every incoming Governance Panel reviews Policies](T07-C07-transition-review.md)
 - [T07-C08 — Renewing an unchanged Policy](T07-C08-renewal.md)
 - [T07-C09 — Rewriting a Policy](T07-C09-rewrite.md)
 - [T07-C10 — Retiring a Policy](T07-C10-retirement.md)
@@ -33,7 +33,7 @@ This BASE records the starting principles for Policies: what they are for, who p
 
 ## Open design questions
 
-- If a Policy is not renewed at the end of its stated term, does it expire automatically, or does it require a member vote to retire it? How does that work with T07-C10?
+- If a Policy is not renewed at the end of its stated term, does it expire automatically, or does it require a Member vote to retire it? How does that work with T07-C10, especially where the Governance Panel is incomplete or elections are delayed? Temporary incapacity does not itself suspend a valid Policy.
 - What happens if a proposed rewrite is not approved before the current Policy’s term ends?
 - What cloud-based location and version-history method should be used?
 - Does “accessible to everyone” mean every stakeholder, or unrestricted public access?

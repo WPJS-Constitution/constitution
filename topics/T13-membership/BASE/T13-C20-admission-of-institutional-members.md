@@ -3,11 +3,11 @@
 
 **Status:** Proposed
 
-An Institution applying for or renewing its Membership must have its application validated by the Committee.
+An Institution applying for or renewing its Membership must have its application validated by WPJS.
 
-The Committee must establish that:
+WPJS must establish that:
 
 - The Institution actively and substantively contributes to junior squash player development.
 - The Institution's Representation Matrix accurately reflects the constituencies it is entitled to represent.
 
-The Committee may not refuse Membership to an Institution that satisfies these requirements.
+WPJS may not refuse Membership to an Institution that satisfies these requirements.

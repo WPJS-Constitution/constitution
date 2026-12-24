@@ -43,6 +43,8 @@
 
 ## Outstanding development
 
+- Allocate institutional Membership validation responsibility within the constitutional architecture; no particular officeholder or body is authorised by this drafting change. Existing validation criteria and admission rights remain unchanged.
+
 - Handling decisions spanning multiple Decision Categories.
 - The effect of a classification challenge on the
   commencement of a ballot.

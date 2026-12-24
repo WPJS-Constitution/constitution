@@ -22,8 +22,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - [T04-C07 — External audit](T04-C07-external-audit.md)
 - [T04-C08 — Digital, transferable financial records](T04-C08-digital-records.md)
 - [T04-C09 — Responsibility for funds](T04-C09-responsibility-for-funds.md)
-- [T04-C10 — Chair oversight when the Treasurer is removed](T04-C10-chair-oversight.md)
-- [T04-C11 — Fees must be based on a budget](T04-C11-fee-budgets.md)
+- [T04-C10 — Fees must be based on a budget](T04-C10-fee-budgets.md)
 
 ## Design notes (not proposed Constitution Clauses)
 
@@ -32,7 +31,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - The 48-hour period for recording and accounting for bank transactions begins when the relevant bank statement becomes available. Policy determines how and when statements are obtained.
 - The financial dashboard is available to every member through their subscription.
 - A budget must support every fee, including tournament fees. This fee-setting budget does not create an Operations budget.
-- If the Treasurer is removed for misuse of funds, the Chair is automatically removed because the Chair is responsible for oversight, regardless of personal involvement.
+- The automatic Chair removal rule is retired; the general Coordinator accountability safeguard in [T14-C27](../../T14-governance-and-operations/BASE/T14-C27-coordinator-accountability.md) applies to every operational function.
 - The Finance Policy must explain how the 5% threshold is applied, including how related payments are treated so that a commitment is not split to avoid discussion.
 - Policy may describe implementation, but must not weaken or waive requirements in this Topic.
 
@@ -44,7 +43,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - What detail and supporting material must appear in a budget for each fee.
 - How the external company conducting the annual audit is selected and how the audit outcome is reported.
 - What safeguards and recovery practices support transferable digital records and multiple-person access.
-- How the Operations function is defined and assigned, given that the Constitution defines functions rather than assuming traditional committee positions.
+- Implementation of the Finance official's controls under T14.
 
 These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
 
