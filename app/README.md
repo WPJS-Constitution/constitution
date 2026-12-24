@@ -16,7 +16,7 @@ The rendered Preview groups content into expandable Topic sections. The Markdown
 
 ## Constitutional Rationale
 
-When the **Current working draft** is assembled, a Topic whose index links to a document in [rationale/](../rationale/README.md), under `## Constitutional Rationale`, gets a **Rationale** button at the top of its Preview section. It opens the document, formatted, with its images. The document stands alone, so its links are shown as plain text. A Topic links to one Rationale document at most, and several Topics may share one. Only the latest Rationale is kept, so a numbered edition shows none: the edition history proves how one edition became the next, and the Rationale has no such requirement. The Rationale is not part of the Constitution, so the Markdown download and the printout never include it, and it takes no comments. A broken Rationale link or image stops the build with an explanation, like a broken Clause link.
+In every edition, a Topic whose index links to a document in [rationale/](../rationale/README.md), under `## Constitutional Rationale`, gets a **Rationale** button at the top of its Preview section. It opens the document, formatted, with its images. The document stands alone, so its links are shown as plain text. A Topic links to one Rationale document at most, and several Topics may share one. Rationale is read from the same commit as the Clauses, so every edition shows the Rationale its Topics linked to when it was recorded. The Rationale is not part of the Constitution, so the Markdown download and the printout never include it, and it takes no comments. A broken Rationale link or image stops the build with an explanation, like a broken Clause link.
 
 ## Member comments
 
