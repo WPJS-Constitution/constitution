@@ -65,6 +65,79 @@ Performance information supports learning and democratic judgement. Missing a ta
 
 Operations must be able to meet the costs of delivering junior squash. Finance administers controls within the Member-approved framework; Governance safeguards that framework but must not itself decide operational expenditure. Existing discussion, approval, asset protection and reporting requirements remain applicable. This preserves the distinction between authority to spend and responsibility to safeguard the framework.
 
+## Different functions require different decision-making models
+
+Governance and Operations have fundamentally different purposes.
+
+Governance safeguards the constitutional framework within which WPJS functions. Consensus encourages its members to consider constitutional implications, challenge assumptions and reach a common understanding before exercising Governance authority.
+
+Operations, by contrast, delivers programmes and services. Effective delivery requires identifiable accountability, initiative and the ability to exercise informed judgement.
+
+Applying the same collective decision-making model to both bodies would fail to recognise their different responsibilities.
+
+| Governance | Operations |
+|---|---|
+| Consensus-based decision-making | Capability-based functioning |
+| Independent perspectives | Functional expertise |
+| Deliberation | Constructive challenge |
+| Unanimous decisions | Individual decisions within mandates |
+| Equal authority | Individual accountability |
+
+This is a particularly important distinction. We have not simply created two smaller committees.
+
+We have designed two bodies with fundamentally different ways of working.
+
+## Elect for function, not position
+
+Operations requires people capable of fulfilling identified responsibilities, rather than people elected into generic Committee positions and subsequently allocated portfolios.
+
+Identifying the functional mandate before an election enables Members to assess candidates against the responsibilities they will be expected to fulfil.
+
+It also enables candidates to understand the commitments they are making.
+
+The constitutional structure is therefore based on the functions WPJS requires, rather than traditional organisational titles.
+
+## Establishing a cohesive Operations Team
+
+The Coordinator is elected first because their responsibility encompasses the effective delivery of all operational functions.
+
+Other candidates are then able to confirm their willingness to serve within the emerging operational arrangement.
+
+This provides an opportunity to establish constructive working relationships without granting the Coordinator the authority to appoint, dismiss or override independently elected functional officials.
+
+## Organisational continuity serves junior squash
+
+The purpose of WPJS is not to maintain an administrative structure for its own sake.
+
+Its purpose is to keep junior squash functioning and developing — in practical terms, **getting kids on court**.
+
+An administrative vacancy, disagreement or temporary inability of Governance to act should not unnecessarily interrupt authorised junior squash activities.
+
+Continuity must nevertheless preserve constitutional boundaries. It cannot become a mechanism for transferring authority, extending expired mandates or bypassing democratic safeguards.
+
+## Evolution of the Constitutional Architecture
+
+The constitutional architecture has developed through consideration and refinement of alternative organisational models.
+
+The following table preserves significant earlier proposals, the subsequently agreed designs and the reasons for those changes.
+
+| Earlier proposal | Settled design | Reason for change |
+|---|---|---|
+| Representative Council | Direct Member authority | Electronic voting makes an intermediary representative body unnecessary. |
+| Collective decision-making across both bodies | Governance consensus; functional Operations autonomy | Different functions require different decision-making models. |
+| Unspecified composition of both bodies | Three-person Governance Panel; five functional Operations mandates | Defined accountability without unnecessarily limiting operational capability. |
+| Joint approval of operational capacity | Demonstrated capacity | Governance must not become the authority that grants Operations permission to function. |
+| Separate Performance portfolio | Performance embedded in every function | Measurement belongs with those accountable for delivery. |
+| Automatic removal of the Chair following a Treasurer's failure | Independent examination of Coordinator accountability | Accountability must be established through evidence and fair process, not presumed. |
+
+Historical references:
+
+- PR #17 — Add T08 Authority, Accountability and Independent Review BASE.
+- PR #37 — Establish Governance and Operations.
+- PR #60 — Consolidate Governance and Operations architecture.
+
+The earlier proposals are recorded for historical context and do not represent current constitutional provisions.
+
 ## Related Clauses
 
 - [T14-C01 — Purpose of Governance and Operations](../topics/T14-governance-and-operations/BASE/T14-C01-purpose.md)

@@ -36,7 +36,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - T05-C08 establishes that Governance and Operations are separate functions. T08-C07 describes the reciprocal accountability boundary between them; [T14 — Governance and Operations](../../T14-governance-and-operations/BASE/index.md) establishes their mandates, elections and accountability.
 - [T13 — Membership](../../T13-membership/BASE/index.md) defines Family and Institutional Membership, including how Institutional Members authorise and cast their votes.
 - A former Clause stating who WPJS serves was retired because it duplicated T01-C01. The remaining Clauses were renumbered to run without gaps.
-- Independent review is intended to ensure WPJS is not the final arbitrator of its own decisions. The reviewer’s appointment, process, powers, and any further appeal route remain open.
+- Independent review is intended to ensure WPJS is not the final arbitrator of its own decisions. The Dispute Resolution Framework established in [T09 — The Disciplinary Process](../../T09-the-disciplinary-process/BASE/index.md), [T10 — Remediation](../../T10-remediation/BASE/index.md), [T11 — Disciplinary](../../T11-disciplinary/BASE/index.md) and [T12 — Appeals](../../T12-appeals/BASE/index.md) now specifies the stages, independent panel appointments, safeguards, ruling powers and appeal route.
 - Requirements for recording significant decisions must support transparency without turning routine operational steps into unnecessary administration.
 - Policy may explain implementation but must not weaken or remove requirements in this Topic.
 
@@ -45,7 +45,7 @@ No wording, rule, structure, or decision is inherited from a previous Constituti
 - Which decisions are reserved to the Constituency, which are delegated to Governance, and which are delegated to Operations.
 - Develop remaining detailed electoral and replacement administration identified in T14.
 - Implementation of the Failure to Perform framework in T14-C26, including initiating and administering a Member removal ballot after independent grounds are established.
-- Who hears an independent review, how independence is secured, and what outcomes the reviewer may order.
+- Confirm alignment of the scope of independent review under T08-C10 with the entry routes in T09-C02. Detailed Disciplinary hearing arrangements in T11 and the neutral Appointer appointment procedure under T12-C02 remain to be developed.
 - Which decisions are significant enough to require a record, and how those records are made available while protecting privacy and children.
 
 These questions do not prevent this BASE from recording the agreed starting principles. They remain open for further development.
@@ -53,3 +53,7 @@ These questions do not prevent this BASE from recording the agreed starting prin
 ## Change record
 
 The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.
+
+## Constitutional Rationale
+
+- [T08 — Authority, Accountability and Independent Review](../../../rationale/T08-authority-accountability-independent-review.md)
