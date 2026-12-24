@@ -26,6 +26,10 @@ Set out how matters enter the disciplinary process, how its stages fit together,
 - [T11 — Disciplinary](../../T11-disciplinary/BASE/index.md)
 - [T12 — Appeals](../../T12-appeals/BASE/index.md)
 
+## Outstanding development (not proposed Constitution Clauses)
+
+- Consider renaming T09 and T11 to better reflect the wider purpose of the Dispute Resolution Framework.
+
 ## Constitutional Rationale
 
 - [Reciprocal Accountability and Independent Dispute Resolution](../../../rationale/T09-the-disciplinary-process.md)
