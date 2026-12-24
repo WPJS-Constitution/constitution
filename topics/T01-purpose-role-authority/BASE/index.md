@@ -30,3 +30,7 @@ This Topic makes clear whom the Constitution serves, its formal status, its role
 ## Change record
 
 The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.
+
+## Constitutional Rationale
+
+- [T01 — Purpose, Status and Role of the Constitution](../../../rationale/T01-purpose-role-authority.md)

@@ -8,6 +8,9 @@ Constitutional Rationale is supporting documentation. It does not establish cons
 
 ## Topics
 
+- [T00 — Preamble](T00-preamble.md)
+- [T01 — Purpose, Status and Role of the Constitution](T01-purpose-role-authority.md)
+- [T05 — Intention](T05-intention.md)
 - [T09 — The Disciplinary Process](T09-the-disciplinary-process.md)
 - [T13 — Membership](T13-membership.md)
 - [T14 — Governance and Operations](T14-governance-and-operations.md)
