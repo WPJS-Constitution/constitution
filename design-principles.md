@@ -13,7 +13,7 @@ Its current applications include:
 - Meetings provide space for debate and discussion; they do not decide matters or hold votes.
 - Decisions are made through electronic voting, which stays open while votes still outstanding could change the result.
 - The process does not create artificial voting deadlines or emergency routes for pushing decisions through.
-- A **Needs Work** vote gives members a way to call for change and requires a reason to be shown on the voting dashboard.
+- A **Needs Work** vote gives Members a way to call for change. Whether a reason is required is configurable at the electronic voting platform level and is not a constitutional requirement.
 
 These applications are developing in the Meetings and Voting Topics and may be refined as those Topics evolve.
 
@@ -40,3 +40,27 @@ Authority exists to facilitate the delivery of responsibilities in service of th
 ## The Constitution is a framework, not an operational manual.
 
 Establish enduring responsibilities, boundaries and safeguards while allowing flexibility in delivery.
+
+## Participation is not agreement.
+
+Democratic participation does not require support for an available outcome.
+
+## Deliberation precedes decision-making.
+
+Provide opportunities for discussion and reflection without creating shortcuts to democratic authority. This principle does not establish a requirement to hold a meeting before conducting an electronic ballot.
+
+## WPJS cannot choose its own electorate.
+
+Membership qualification and voting eligibility must not depend on the discretion of officials.
+
+## Representation requires a mandate.
+
+Position or title alone does not confer legitimate representative authority.
+
+## Democracy must be accessible.
+
+Minimise financial, logistical and administrative barriers to democratic participation.
+
+## Democracy is practised through engagement.
+
+The response to inadequate democratic participation is to improve engagement with the Constituency, not to impose arbitrary deadlines or otherwise circumvent democratic participation.
