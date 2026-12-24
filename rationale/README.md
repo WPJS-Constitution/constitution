@@ -13,6 +13,7 @@ Constitutional Rationale is supporting documentation. It does not establish cons
 - [T02 — Voting](T02-voting.md)
 - [T03 — Meetings](T03-meetings.md)
 - [T05 — Intention](T05-intention.md)
+- [T08 — Authority, Accountability and Independent Review](T08-authority-accountability-independent-review.md)
 - [T09 — The Disciplinary Process](T09-the-disciplinary-process.md)
 - [T13 — Membership](T13-membership.md)
 - [T14 — Governance and Operations](T14-governance-and-operations.md)
