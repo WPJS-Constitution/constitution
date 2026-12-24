@@ -76,6 +76,13 @@
     .clause-actions button { padding: 5px 11px; font-size: .86rem; font-weight: 600; }
     .clause-actions button.pending { color: #7a4b00; background: #fff1d6; }
     .clause-actions button.approved { color: var(--green); background: #e3f3ea; }
+    .topic-content > .topic-actions { margin: 0 0 1em; }
+    #rationale-dialog { width: min(100% - 32px, 920px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+    #rationale-dialog::backdrop { background: rgb(23 32 42 / .45); }
+    #rationale-body { padding: 22px 24px; }
+    #rationale-body h2 { margin-bottom: 6px; }
+    #rationale-content { max-height: 65vh; overflow-y: auto; margin: 14px 0; padding: 0 12px 0 0; border-top: 1px solid var(--line); }
+    #rationale-content img { display: block; max-width: 100%; height: auto; margin: 1em auto; }
     #thread-dialog { width: min(100% - 32px, 680px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
     #thread-dialog::backdrop { background: rgb(23 32 42 / .45); }
     #thread-body { padding: 22px 24px; }
@@ -207,6 +214,16 @@
       </div>
     </dialog>
 
+    <dialog id="rationale-dialog" aria-labelledby="rationale-heading">
+      <div id="rationale-body">
+        <h2 id="rationale-heading"></h2>
+        <p class="meta">The thinking behind this Topic, as it stands now. It explains the Topic; it is not part of the Constitution.</p>
+        <div id="rationale-content" class="markdown-body"></div>
+        <div class="controls">
+          <button id="rationale-close" class="secondary" type="button">Close</button>
+        </div>
+      </div>
+    </dialog>
     <footer>The numbered edition index identifies the Topics in an edition; the edition number identifies the matching Topic snapshot for each. The app downloads every linked Clause from those snapshots.</footer>
   </main>
 
@@ -345,6 +362,13 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const moderators = new Map();
     // The Comment / pending / approved buttons under each clause heading, by key.
     const clauseActions = new Map();
+    // Constitutional Rationale, shown only with the current working draft:
+    // Topic ID -> rationale path; path -> Markdown, then its rendered HTML; image
+    // path -> object URL.
+    const topicRationales = new Map();
+    const rationaleMarkdown = new Map();
+    const rationaleHtml = new Map();
+    const rationaleImages = new Map();
 
     // Member comments: sent to the comments Worker (comments-worker/), which
     // files them for moderation. See comments-worker/README.md.
@@ -358,6 +382,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       FORBID_TAGS: ["audio", "iframe", "img", "object", "script", "style", "video"],
       FORBID_ATTR: ["style"]
     };
+    // Rationale documents may also show images from the repository, such as diagrams.
+    const RATIONALE_SANITIZE_OPTIONS = { ...SANITIZE_OPTIONS, FORBID_TAGS: SANITIZE_OPTIONS.FORBID_TAGS.filter(tag => tag !== "img") };
+    const IMAGE_TYPES = { svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp" };
 
     function setStatus(message, kind = "info") {
       statusElement.textContent = message;
@@ -372,7 +399,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}${sign}${pad(Math.floor(offset / 60))}:${pad(offset % 60)}`;
     }
 
-    async function fetchText(url, description) {
+    async function fetchFromGitHub(url, description) {
       let response;
       try {
         response = await fetch(url, { headers: { "Accept": "application/vnd.github+json" }, cache: "no-store" });
@@ -388,7 +415,11 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         }
         throw new Error(`GitHub returned ${response.status} while reading ${description}.`);
       }
-      return response.text();
+      return response;
+    }
+
+    async function fetchText(url, description) {
+      return (await fetchFromGitHub(url, description)).text();
     }
 
     async function getSourceCommit() {
@@ -456,10 +487,10 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       }
     }
 
-    function resolveMarkdownLink(baseFile, target) {
+    function resolveRepoPath(baseFile, target) {
       const cleanTarget = target.trim().replace(/^<|>$/g, "").split(/[?#]/, 1)[0];
       if (!cleanTarget || /^(?:https?:|mailto:|\/)/i.test(cleanTarget)) {
-        throw new Error(`Expected a relative Markdown file link in ${baseFile}, but found “${target}”.`);
+        throw new Error(`Expected a relative link to a repository file in ${baseFile}, but found “${target}”.`);
       }
       const stack = baseFile.split("/").slice(0, -1);
       for (const part of cleanTarget.split("/")) {
@@ -471,7 +502,11 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           stack.push(part);
         }
       }
-      const path = stack.join("/");
+      return stack.join("/");
+    }
+
+    function resolveMarkdownLink(baseFile, target) {
+      const path = resolveRepoPath(baseFile, target);
       if (!path.toLowerCase().endsWith(".md")) {
         throw new Error(`Expected a Markdown file link in ${baseFile}, but found “${target}”.`);
       }
@@ -514,6 +549,50 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       }
       if (clausePaths.length === 0) throw new Error(`No clause links were found for ${topicId} in its Topic index.`);
       return clausePaths;
+    }
+
+    // A Topic index links to its Constitutional Rationale, if it has one, under
+    // "## Constitutional Rationale". Text after the link is allowed. Returns null
+    // for a Topic without one.
+    function readRationalePath(topicId, indexPath, indexText) {
+      const paths = [];
+      let inSection = false;
+      for (const line of indexText.split(/\r?\n/)) {
+        if (/^##\s+Constitutional Rationale\s*$/.test(line)) {
+          inSection = true;
+          continue;
+        }
+        if (inSection && /^##\s+/.test(line)) break;
+        if (!inSection) continue;
+        const match = line.match(/^\s*-\s+\[[^\]]+\]\(([^)]+)\)/);
+        if (match) paths.push(resolveMarkdownLink(indexPath, match[1]));
+      }
+      if (paths.length > 1) throw new Error(`${topicId} links to ${paths.length} Constitutional Rationale documents in its Topic index; a Topic has one at most.`);
+      if (paths.length && !paths[0].startsWith("rationale/")) {
+        throw new Error(`${topicId} links to ${paths[0]} as its Constitutional Rationale, which is not in the rationale folder.`);
+      }
+      return paths[0] ?? null;
+    }
+
+    // Renders a Rationale document. It stands alone, so its links are shown as
+    // plain text. Images are read from the same commit. Parsed in an inert
+    // document so nothing loads early.
+    async function renderRationale(path, markdown, sha) {
+      const page = document.implementation.createHTMLDocument("");
+      page.body.innerHTML = DOMPurify.sanitize(marked.parse(markdown, { gfm: true, breaks: false }), RATIONALE_SANITIZE_OPTIONS);
+      for (const link of page.querySelectorAll("a")) link.replaceWith(...link.childNodes);
+      for (const image of page.querySelectorAll("img")) {
+        const imagePath = resolveRepoPath(path, image.getAttribute("src") ?? "");
+        if (!rationaleImages.has(imagePath)) {
+          const type = IMAGE_TYPES[imagePath.split(".").pop().toLowerCase()];
+          if (!type) throw new Error(`The image ${imagePath} in ${path} is not an SVG, PNG, JPEG, GIF or WebP file.`);
+          const response = await fetchFromGitHub(`${RAW_ROOT}/${sha}/${imagePath.split("/").map(encodeURIComponent).join("/")}`, imagePath);
+          // GitHub serves SVG as plain text, so the image is given its real type here.
+          rationaleImages.set(imagePath, URL.createObjectURL(new Blob([await response.arrayBuffer()], { type })));
+        }
+        image.setAttribute("src", rationaleImages.get(imagePath));
+      }
+      return page.body.innerHTML;
     }
 
     function topicHeading(topicId, indexText, fallbackTitle) {
@@ -612,6 +691,11 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       discussions.clear();
       moderators.clear();
       clauseActions.clear();
+      topicRationales.clear();
+      rationaleMarkdown.clear();
+      rationaleHtml.clear();
+      rationaleImages.forEach(url => URL.revokeObjectURL(url));
+      rationaleImages.clear();
       setStatus("Preparing the selected Constitution source…");
 
       try {
@@ -665,6 +749,12 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           }
           const clausePaths = readClausePaths(topic.id, topic.indexPath, indexText);
           const clauses = [];
+          // Only one Rationale is kept, the latest, so a numbered edition shows none.
+          const rationalePath = isNumberedEdition ? null : readRationalePath(topic.id, topic.indexPath, indexText);
+          if (rationalePath) {
+            topicRationales.set(topic.id, rationalePath);
+            if (!rationaleMarkdown.has(rationalePath)) rationaleMarkdown.set(rationalePath, await fetchAtCommit(rationalePath, source.sha));
+          }
 
           for (const [clauseIndex, clausePath] of clausePaths.entries()) {
             const clauseText = await fetchAtCommit(clausePath, source.sha);
@@ -682,6 +772,11 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 
           sections.push(`${topicHeading(topic.id, indexText, topic.title)}\n\n<!-- Topic snapshot: ${topic.snapshot}; index: ${topic.indexPath} -->\n\n${clauses.join("\n\n")}`);
           topicCount++;
+        }
+
+        for (const [path, markdown] of rationaleMarkdown) {
+          setStatus(`Preparing the Constitutional Rationale in ${path}…`);
+          rationaleHtml.set(path, await renderRationale(path, markdown, source.sha));
         }
 
         const generatedAt = localTimestamp(new Date());
@@ -709,6 +804,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         rawMarkdown.value = compiledMarkdown;
         renderedOutput.innerHTML = DOMPurify.sanitize(renderTopicPreview(compiledMarkdown), SANITIZE_OPTIONS);
         addCommentButtons();
+        addRationaleButtons();
         // A separate, fully expanded copy used only when printing, so the on-screen
         // preview (collapsed Topics, selected tab) is never touched by printing.
         printOutput.innerHTML = DOMPurify.sanitize(marked.parse(compiledMarkdown, { gfm: true, breaks: false }), SANITIZE_OPTIONS);
@@ -756,6 +852,40 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       });
       return html.join("\n");
     }
+
+    // ----------------------------------------------------------- rationale
+
+    const rationaleDialog = document.getElementById("rationale-dialog");
+    const rationaleHeading = document.getElementById("rationale-heading");
+    const rationaleContent = document.getElementById("rationale-content");
+
+    // A Rationale button at the top of each Topic that has one, in the preview only.
+    function addRationaleButtons() {
+      for (const group of renderedOutput.querySelectorAll("details.topic-group")) {
+        const title = group.querySelector(".topic-summary").textContent.trim();
+        const path = topicRationales.get(title.match(/^(T\d+)\b/)[1]);
+        if (!path) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "secondary";
+        button.textContent = "Rationale";
+        button.setAttribute("aria-label", `Rationale for ${title}`);
+        button.addEventListener("click", () => openRationale(title, path));
+        const actions = document.createElement("p");
+        actions.className = "clause-actions topic-actions";
+        actions.append(button);
+        group.querySelector(".topic-content").prepend(actions);
+      }
+    }
+
+    function openRationale(title, path) {
+      rationaleHeading.textContent = `Rationale for ${title}`;
+      rationaleContent.innerHTML = rationaleHtml.get(path);
+      rationaleDialog.showModal();
+      rationaleContent.scrollTop = 0;
+    }
+
+    document.getElementById("rationale-close").addEventListener("click", () => rationaleDialog.close());
 
     // ------------------------------------------------------------ comments
 
