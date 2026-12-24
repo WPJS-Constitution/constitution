@@ -14,6 +14,10 @@ The Markdown renderer and HTML sanitizer are pinned and bundled inside `index.ht
 
 The rendered Preview groups content into expandable Topic sections. The Markdown download remains complete, and PDF printing includes every Topic whether its Preview section is expanded or collapsed.
 
+## Constitutional Rationale
+
+When the **Current working draft** is assembled, a Topic whose index links to a document in [rationale/](../rationale/README.md), under `## Constitutional Rationale`, gets a **Rationale** button at the top of its Preview section. It opens the document, formatted, with its images. The document stands alone, so its links are shown as plain text. A Topic links to one Rationale document at most, and several Topics may share one. Only the latest Rationale is kept, so a numbered edition shows none: the edition history proves how one edition became the next, and the Rationale has no such requirement. The Rationale is not part of the Constitution, so the Markdown download and the printout never include it, and it takes no comments. A broken Rationale link or image stops the build with an explanation, like a broken Clause link.
+
 ## Member comments
 
 In the Preview, every Clause heading has a **Comment** button. It opens a form with an optional name, an optional email address or mobile number, the comment (up to 4,000 characters) and a Cloudflare Turnstile spam check. The contact is never published: it is shown only to moderators, so they can tell the member why a comment was not published. **Send comment** posts the comment, with the Clause's key and Label and the ref and commit the Builder assembled from, to the [comments Worker](../comments-worker/README.md). The Worker files it for moderation, and approved comments are published by the [comments publisher](../comments-publisher/README.md). The Markdown download and the printout never include the buttons.
