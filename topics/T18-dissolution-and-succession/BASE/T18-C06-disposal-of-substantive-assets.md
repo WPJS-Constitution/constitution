@@ -3,7 +3,7 @@
 
 **Status:** Proposed
 
-The Committee may not dispose of a substantive asset of WPJS without the approval of its members through the electronic voting process.
+WPJS may not dispose of a substantive asset of WPJS without the approval of its members through the electronic voting process.
 
 An asset is substantive if either:
 

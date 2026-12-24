@@ -7,7 +7,7 @@
 
 ## Origin and intended outcome
 
-This BASE records the first independently developed starting point for the Meetings topic. Meetings exist for debate and discussion, while decisions are made through the electronic voting process. The Annual General Meeting also provides the annual reporting required for WPJS's accountability and external compliance.
+This BASE records the first independently developed starting point for the Meetings topic. General meetings exist for debate and discussion; Member decisions are made through the electronic voting process. Internal Governance Panel and Operations Team meetings are governed by T14. The Annual General Meeting also provides the annual reporting required for WPJS's accountability and external compliance.
 
 No wording, rule, structure, or decision is inherited from a previous Constitution.
 
@@ -46,6 +46,8 @@ This Topic applies the project-wide principle [“Governance is not a Thoroughbr
 - Policies may add implementation detail but must not weaken, waive, or postpone any requirement in this Topic.
 
 ## Open design questions
+
+- Clarify the application of detailed recording, notice and publication requirements to internal Governance Panel and Operations Team meetings, consistent with T14's decision records, transparency and privacy safeguards.
 
 - How and when annual-reporting materials are made available to members before the AGM.
 - How long meeting recordings and transcripts are kept, and who may access recordings.

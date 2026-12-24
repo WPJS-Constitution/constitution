@@ -3,4 +3,6 @@
 
 **Status:** Proposed
 
-Governance and Operations are independently elected bodies. Both derive their authority from this Constitution and decisions made by the Constituency. Neither body outranks the other or may exercise the other's authority. Both are directly accountable to Members.
+WPJS must establish and maintain two independent constitutional bodies: the Governance Panel and the Operations Team. Both derive their authority from this Constitution and decisions of Members. Neither outranks the other or may exercise the other's constitutional authority. Both are directly accountable to Members.
+
+There is no overarching Committee, Executive Committee or other body combining their authority.
