@@ -52,3 +52,7 @@ These questions do not prevent this BASE from recording the agreed starting prin
 ## Change record
 
 The [Constitution Versioning Workflow](../../../versioning.md) governs development of this Topic.
+
+## Constitutional Rationale
+
+- [T02 — Voting](../../../rationale/T02-voting.md)
