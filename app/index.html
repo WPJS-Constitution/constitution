@@ -139,7 +139,7 @@
   <main>
     <header>
       <h1>WPJS Constitution Assembler</h1>
-      <p class="lede">Choose a numbered Constitution edition or the current working draft. The app reads the source directly from GitHub; no repository clone is needed.</p>
+      <p class="lede">Choose a numbered Constitution edition or the current working draft, then assemble it. Open a Topic to read its Clauses. Every Clause has a <strong>Comment</strong> button. Topics whose thinking has been written up also have a <strong>Rationale</strong> button, which explains why the Topic was drafted as it was.</p>
     </header>
 
     <section class="build-section" aria-labelledby="build-heading">
@@ -217,7 +217,7 @@
     <dialog id="rationale-dialog" aria-labelledby="rationale-heading">
       <div id="rationale-body">
         <h2 id="rationale-heading"></h2>
-        <p class="meta">The thinking behind this Topic, as it stands now. It explains the Topic; it is not part of the Constitution.</p>
+        <p class="meta">The thinking behind this Topic. It explains the Topic; it is not part of the Constitution.</p>
         <div id="rationale-content" class="markdown-body"></div>
         <div class="controls">
           <button id="rationale-close" class="secondary" type="button">Close</button>
@@ -362,7 +362,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const moderators = new Map();
     // The Comment / pending / approved buttons under each clause heading, by key.
     const clauseActions = new Map();
-    // Constitutional Rationale, shown only with the current working draft:
+    // Constitutional Rationale, read from the same commit as the Clauses:
     // Topic ID -> rationale path; path -> Markdown, then its rendered HTML; image
     // path -> object URL.
     const topicRationales = new Map();
@@ -749,8 +749,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           }
           const clausePaths = readClausePaths(topic.id, topic.indexPath, indexText);
           const clauses = [];
-          // Only one Rationale is kept, the latest, so a numbered edition shows none.
-          const rationalePath = isNumberedEdition ? null : readRationalePath(topic.id, topic.indexPath, indexText);
+          const rationalePath = readRationalePath(topic.id, topic.indexPath, indexText);
           if (rationalePath) {
             topicRationales.set(topic.id, rationalePath);
             if (!rationaleMarkdown.has(rationalePath)) rationaleMarkdown.set(rationalePath, await fetchAtCommit(rationalePath, source.sha));
