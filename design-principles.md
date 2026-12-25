@@ -140,3 +140,27 @@ Those entrusted with organisational resources must account for their management 
 ## An asset's significance is not measured solely in money.
 
 Protect organisational capability, identity and continuity as well as financial value.
+
+## Policies derive their authority from the Constitution.
+
+Policies implement constitutional provisions without overriding them.
+
+## Every new rule should solve a bigger problem than the bureaucracy it creates.
+
+Ensure additional requirements serve a proportionate and identifiable purpose.
+
+## External commitments require informed authority.
+
+Establish and disclose the nature and implications of significant external commitments.
+
+## Legitimacy requires readiness, not just preference.
+
+Enable informed participation before conferring constitutional authority.
+
+## Development is not adoption.
+
+Preserve the distinction between developing, recording and authorising constitutional provisions.
+
+## Continuity must not compromise constitutional integrity.
+
+Preserve organisational capability without circumventing constitutional safeguards.
