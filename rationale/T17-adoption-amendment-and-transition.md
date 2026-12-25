@@ -20,12 +20,12 @@ One of the strongest aspects of our development methodology is the explicit sepa
 |---|---|
 | **Branch to develop.** | Explore and develop proposed changes. |
 | **Merge to incorporate.** | Incorporate reviewed changes into the working Constitution. |
-| **Version to preserve.** | Establish an identifiable, reproducible edition. |
-| **Adopt to confer authority.** | Give an edition constitutional authority through the applicable adoption process. |
+| **Version to preserve.** | Establish an identifiable, reproducible version. |
+| **Adopt to confer authority.** | Give a version constitutional authority through the applicable adoption process. |
 
 The approval of a proposed Clause or Topic during development must not be confused with the formal adoption of a Constitution.
 
-Similarly, the existence of a numbered edition does not mean that edition has automatically entered into force.
+Similarly, the existence of a numbered version does not mean that version has automatically entered into force.
 
 ## Constitutional development is continuous
 
@@ -33,17 +33,17 @@ No constitutional framework can anticipate every circumstance an organisation wi
 
 The Constitution must therefore be capable of evolving through an orderly and democratic development process.
 
-An adopted edition provides constitutional certainty while development continues towards subsequent editions.
+An adopted version provides constitutional certainty while development continues towards subsequent versions.
 
 This allows WPJS to learn and improve without introducing uncertainty about which provisions are currently authoritative.
 
 ## Constitutional certainty requires an identifiable governing document
 
-Members and officials must be able to establish which edition of the Constitution is in force at any particular time.
+Members and officials must be able to establish which version of the Constitution is in force at any particular time.
 
-Proposed amendments, working drafts and numbered editions awaiting adoption must remain distinguishable from the authoritative Constitution.
+Proposed amendments, working drafts and numbered versions awaiting adoption must remain distinguishable from the authoritative Constitution.
 
-Preserving previous editions also enables the exercise of authority to be considered against the constitutional provisions applicable when it occurred.
+Preserving previous versions also enables the exercise of authority to be considered against the constitutional provisions applicable when it occurred.
 
 ## Transition must preserve continuity and legitimacy
 
@@ -59,7 +59,7 @@ Our earlier discussions about interim care-and-maintenance arrangements reflecte
 
 The ability to develop and improve the Constitution must remain distinct from the authority to amend the provisions that are currently in force.
 
-The detailed processes for approving Topics, adopting editions, amending an adopted Constitution and implementing transitional arrangements remain matters for T17 development.
+The detailed processes for approving Topics, adopting versions, amending an adopted Constitution and implementing transitional arrangements remain matters for T17 development.
 
 ### Historical references
 

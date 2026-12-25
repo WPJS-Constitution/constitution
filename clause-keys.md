@@ -4,7 +4,7 @@
 
 ## Purpose and scope
 
-Every Clause file carries a permanent, hidden **clause key**. The visible **Clause Label** (for example T03-C09) is a display number that may change, for example to keep a Topic numbered sequentially. The key identifies the Clause across renumbering, rewording, Topics and editions, so member comments and their Issues stay attached to it.
+Every Clause file carries a permanent, hidden **clause key**. The visible **Clause Label** (for example T03-C09) is a display number that may change, for example to keep a Topic numbered sequentially. The key identifies the Clause across renumbering, rewording, Topics and versions, so member comments and their Issues stay attached to it.
 
 The Constitution Builder (`app/`) is a consumer of clause keys: it reads them and never creates, changes or records them. Generating, recording and validating keys belongs to this repository's automation.
 
@@ -177,7 +177,7 @@ Checked for each Topic in the working Constitution and in any new snapshot set.
 | Check | Fails when |
 | --- | --- |
 | Frozen snapshots | A file in a numbered snapshot (V1, V2 and later), or in a BASE folder whose Topic already has a V1, is changed or deleted. |
-| Content and architecture apart | A pull request changing `topics/` also changes anything outside `topics/`, `register/`, `rationale/` and `versions/` (edition records are created with their snapshots); or one changing `.github/`, `scripts/`, `tests/`, `app/`, `versioning.md`, `README.md`, `design-principles.md` or `clause-keys.md` also changes `topics/`. |
+| Content and architecture apart | A pull request changing `topics/` also changes anything outside `topics/`, `register/`, `rationale/` and `versions/` (version records are created with their snapshots); or one changing `.github/`, `scripts/`, `tests/`, `app/`, `versioning.md`, `README.md`, `design-principles.md` or `clause-keys.md` also changes `topics/`. |
 
 ### Key change report
 
@@ -235,7 +235,7 @@ Three separate pull requests. None is merged without the owner's approval.
 
 ### Clause numbering gaps at the start
 
-On `main` at commit `232028b` (18 December 2026), four Topics had a missing Clause number. All Topics were on BASE and no numbered edition existed, so keys could be introduced before V1.
+On `main` at commit `232028b` (18 December 2026), four Topics had a missing Clause number. All Topics were on BASE and no numbered Constitution version existed, so keys could be introduced before V1.
 
 | Topic | Clauses present | Highest number | Missing |
 | --- | --- | --- | --- |

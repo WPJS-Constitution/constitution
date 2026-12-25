@@ -38,7 +38,7 @@ When no files need keys the plan is empty and no assignment commit is made. A su
 
 The [Clause key register](../register/clause-keys.md) is the append-only history of issued identities. Assigned Label and Date Assigned record the circumstances of allocation, not the current position. Never manually edit, reorder, delete or append rows; allocation is exclusively automated. A removed or replaced Clause's previous key remains registered and becomes inactive in the working Constitution, preventing reuse.
 
-The same identity may legitimately appear in BASE, MASTER and numbered editions. A snapshot is a record of a constitutional state, not an allocation event for every carried Clause. Preserve the key line in each copy of an existing Clause. Key uniqueness applies within the working Constitution and within each newly created snapshot set, not across editions of the same Clause. Historical snapshots are protected by the frozen-snapshot check; earlier editions and superseded BASE snapshots are not changed to reflect current Labels.
+The same identity may legitimately appear in BASE, MASTER and numbered Topic versions. A snapshot is a record of a constitutional state, not an allocation event for every carried Clause. Preserve the key line in each copy of an existing Clause. Key uniqueness applies within the working Constitution and within each newly created snapshot set, not across Constitution versions containing the same Clause. Historical snapshots are protected by the frozen-snapshot check; earlier Constitution versions and superseded BASE snapshots are not changed to reflect current Labels.
 
 ## Validation and PR review
 
@@ -69,7 +69,7 @@ When two branches have added different register rows, the CLI contains an automa
 
 ## Stakeholder Comments
 
-The [Constitution Builder](../app/README.md) submits the Clause key together with its displayed Label, source ref and commit. The [comments Worker](../comments-worker/README.md) files the submission for moderation; the [comments publisher](../comments-publisher/README.md) uses the key to locate the current Clause and its public `clause-discussion` issue. The actual [publisher code](../comments-publisher/publish.mjs) rejects duplicate discussion issues for one key, finds an existing discussion by its hidden key marker, and updates its title to the current Label and title when publishing. The Builder matches discussions by key across displayed editions.
+The [Constitution Builder](../app/README.md) submits the Clause key together with its displayed Label, source ref and commit. The [comments Worker](../comments-worker/README.md) files the submission for moderation; the [comments publisher](../comments-publisher/README.md) uses the key to locate the current Clause and its public `clause-discussion` issue. The actual [publisher code](../comments-publisher/publish.mjs) rejects duplicate discussion issues for one key, finds an existing discussion by its hidden key marker, and updates its title to the current Label and title when publishing. The Builder matches discussions by key across displayed versions.
 
 This is why renumbering must preserve identity: changing the Label does not detach previously published Comments. A substantively replaced Clause receives a new identity; earlier Comments are not automatically transferred to it. A pending comment on a key with no current Clause cannot be published by the current publisher and requires moderation review.
 

@@ -2,10 +2,10 @@
 
 | Attribute | Current value |
 |---|---|
-| Current adopted Constitution | No edition has been adopted |
-| Latest numbered edition | None established |
+| Current adopted Constitution | No version has been adopted |
+| Latest numbered version | None established |
 | Current development source | BASE |
-| Latest numbered edition adoption status | Not applicable |
+| Latest numbered version adoption status | Not applicable |
 | Adoption record | None recorded |
 | Effective date | None recorded |
 

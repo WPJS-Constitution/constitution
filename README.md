@@ -6,7 +6,7 @@ The project is being developed Topic by Topic over time. The aim is a clear, out
 
 ## Project Action Plan
 
-The Action Plan is maintained separately in Google Drive. Add its link here when available. The Action Plan records the agreed process; this repository records Topic snapshots, Clause changes, version indexes, evidence references, and approval status.
+The Action Plan is maintained separately in Google Drive. Add its link here when available. The Action Plan records the agreed process; this repository records Topic snapshots, Clause changes, version records, evidence references, and approval status.
 
 ## Working model
 
@@ -73,7 +73,7 @@ The versioned Topic and Clause files are the source of truth. The assembled Cons
 
 ## Current status
 
-The Master Record Index lists 19 Topics. See the [current status record](versions/current-status.md) for the development source and edition and adoption status.
+The Master Record Index lists 19 Topics. See the [current status record](versions/current-status.md) for the development source and Constitution version and adoption status.
 
 ## Finding issues
 
