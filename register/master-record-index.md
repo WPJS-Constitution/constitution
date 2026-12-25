@@ -2,7 +2,7 @@
 
 This register lists the 19 recorded Topics in constitutional order, with each Topic’s working snapshot, latest numbered version and development notes.
 
-See the [Constitution Versioning Workflow](../versioning.md) for how these records are maintained and the [current status record](../versions/current-status.md) for edition and adoption status.
+See the [Constitution Versioning Workflow](../versioning.md) for how these records are maintained and the [current status record](../versions/current-status.md) for Constitution version and adoption status.
 
 | Topic ID | Topic | Working snapshot | Latest numbered version | Changes since latest numbered version | Development notes |
 |---|---|---|---|---|---|
