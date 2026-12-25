@@ -28,8 +28,15 @@
     h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.35rem); }
     h2 { margin: 0 0 14px; font-size: 1.2rem; }
     p { line-height: 1.55; }
-    .lede { color: var(--muted); margin: 0; max-width: 72ch; }
+    .lede { color: var(--muted); margin: 0; }
+    .lede + .lede { margin-top: 6px; }
     .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    /* The choices are always one row and the buttons the next. */
+    .choices { flex-wrap: nowrap; gap: 12px 24px; }
+    .choice { display: flex; align-items: center; gap: 10px; flex: 0 1 440px; min-width: 0; }
+    .choice select { flex: 1 1 auto; min-width: 0; }
+    .choice[hidden] { display: none; }
+    .actions { margin-top: 14px; }
     select { min-width: min(100%, 330px); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); font: inherit; }
     button {
       border: 0; border-radius: 8px; padding: 11px 17px; font: inherit;
@@ -51,7 +58,6 @@
       padding: 14px; border: 1px solid var(--line); border-radius: 8px;
       background: #fbfcfd; color: var(--ink); font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
     }
-    .notice { padding: 11px 14px; border-left: 4px solid #c48b14; background: #fff9e8; color: #55420f; }
     .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
     .tabs button { border-radius: 8px 8px 0 0; margin-bottom: -1px; color: var(--blue-dark); background: transparent; border: 1px solid transparent; }
     .tabs button[aria-selected="true"] { color: var(--ink); background: white; border-color: var(--line); border-bottom-color: white; }
@@ -65,6 +71,7 @@
     .markdown-body pre { overflow-x: auto; padding: 12px; background: var(--ground); border-radius: 6px; }
     .markdown-body blockquote { margin-left: 0; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
     .markdown-body a { color: var(--blue-dark); }
+    .markdown-body img { display: block; max-width: 100%; height: auto; margin: 1em auto; }
     .topic-group { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; background: white; }
     .topic-summary { cursor: pointer; padding: 13px 16px; font-weight: 700; color: var(--ink); }
     .topic-summary span[role="heading"] { display: inline-block; }
@@ -82,7 +89,6 @@
     #rationale-body { padding: 22px 24px; }
     #rationale-body h2 { margin-bottom: 6px; }
     #rationale-content { max-height: 65vh; overflow-y: auto; margin: 14px 0; padding: 0 12px 0 0; border-top: 1px solid var(--line); }
-    #rationale-content img { display: block; max-width: 100%; height: auto; margin: 1em auto; }
     #thread-dialog { width: min(100% - 32px, 680px); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
     #thread-dialog::backdrop { background: rgb(23 32 42 / .45); }
     #thread-body { padding: 22px 24px; }
@@ -132,6 +138,9 @@
       main { width: min(100% - 20px, 1060px); margin: 18px auto; }
       header, section { padding: 18px; }
       .controls button { width: 100%; }
+      .choices { flex-direction: column; align-items: stretch; }
+      .choice { flex-direction: column; align-items: stretch; gap: 6px; flex-basis: auto; }
+      .choice select { width: 100%; }
     }
   </style>
 </head>
@@ -139,20 +148,32 @@
   <main>
     <header>
       <h1>WPJS Constitution Assembler</h1>
-      <p class="lede">Choose a numbered Constitution edition or the current working draft, then assemble it. Open a Topic to read its Clauses. Every Clause has a <strong>Comment</strong> button. Topics whose thinking has been written up also have a <strong>Rationale</strong> button, which explains why the Topic was drafted as it was.</p>
+      <p class="lede">Choose a numbered Constitution version or the current working draft, then assemble it.</p>
+      <p class="lede">Open a Topic to read its Clauses. Every Clause has a <strong>Comment</strong> button. Topics whose thinking has been written up also have a <strong>Rationale</strong> button, which explains why the Topic was drafted as it was.</p>
+      <p class="lede">Choose <strong>Constitutional Rationale</strong> instead to assemble the reasoning behind it, starting with the project's Design Principles.</p>
     </header>
 
     <section class="build-section" aria-labelledby="build-heading">
       <h2 id="build-heading">Choose what to assemble</h2>
-      <p class="notice">This is a working compilation, not by itself an approved or adopted Constitution.</p>
-      <div class="controls">
-        <label for="edition-select">Edition</label>
-        <select id="edition-select" disabled><option>Checking GitHub for available editions…</option></select>
+      <div class="controls choices">
+        <span class="choice">
+          <label for="document-select">Document</label>
+          <select id="document-select">
+            <option value="constitution">Constitution</option>
+            <option value="rationale">Constitutional Rationale</option>
+          </select>
+        </span>
+        <span id="edition-choice" class="choice">
+          <label for="edition-select">Version</label>
+          <select id="edition-select" disabled><option>Checking GitHub for available versions…</option></select>
+        </span>
+      </div>
+      <div class="controls actions">
         <button id="assemble-button" type="button" disabled>Assemble Markdown</button>
         <button id="download-button" class="secondary output-action" type="button" disabled>Download .md</button>
         <button id="print-button" class="secondary output-action" type="button" disabled>Print to PDF</button>
       </div>
-      <p id="status" role="status" aria-live="polite">Checking GitHub for the current draft and numbered editions…</p>
+      <p id="status" role="status" aria-live="polite">Checking GitHub for the current draft and numbered versions…</p>
       <progress id="assemble-progress" aria-label="Assembly progress" hidden></progress>
       <p id="source-meta" class="meta"></p>
     </section>
@@ -224,7 +245,7 @@
         </div>
       </div>
     </dialog>
-    <footer>The numbered edition index identifies the Topics in an edition; the edition number identifies the matching Topic snapshot for each. The app downloads every linked Clause from those snapshots.</footer>
+    <footer>The numbered version record identifies the Topics in a version; the version number identifies the matching Topic snapshot for each. The app downloads every linked Clause from those snapshots.</footer>
   </main>
 
   <script>
@@ -331,6 +352,10 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 
     const assembleButton = document.getElementById("assemble-button");
     const editionSelect = document.getElementById("edition-select");
+    const documentSelect = document.getElementById("document-select");
+    const editionChoice = document.getElementById("edition-choice");
+    const outputHeading = document.getElementById("output-heading");
+    const DOCUMENT_NAMES = { constitution: "Constitution", rationale: "Constitutional Rationale" };
     const downloadButton = document.getElementById("download-button");
     const printButton = document.getElementById("print-button");
     const statusElement = document.getElementById("status");
@@ -344,7 +369,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     const previewPanel = document.getElementById("preview-panel");
     const rawPanel = document.getElementById("raw-panel");
     let compiledMarkdown = "";
-    let outputDate = "";
+    // The file name for Download .md, fixed when the document is assembled.
+    let downloadName = "";
     let editionTags = new Map();
     // One entry per assembled clause, in order: { id, key, topicId, path }.
     // The key is the permanent identity the member comments system will use;
@@ -363,12 +389,14 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
     // The Comment / pending / approved buttons under each clause heading, by key.
     const clauseActions = new Map();
     // Constitutional Rationale, read from the same commit as the Clauses:
-    // Topic ID -> rationale path; path -> Markdown, then its rendered HTML; image
-    // path -> object URL.
+    // Topic ID -> rationale path; path -> Markdown with its images embedded and
+    // its links as plain text; path -> that Markdown rendered; image path ->
+    // data URI.
     const topicRationales = new Map();
     const rationaleMarkdown = new Map();
     const rationaleHtml = new Map();
     const rationaleImages = new Map();
+    const DESIGN_PRINCIPLES_PATH = "design-principles.md";
 
     // Member comments: sent to the comments Worker (comments-worker/), which
     // files them for moderation. See comments-worker/README.md.
@@ -448,9 +476,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         const response = await fetch(`${API_ROOT}/tags?per_page=100&page=${page}`, {
           headers: { "Accept": "application/vnd.github+json" }, cache: "no-store"
         });
-        if (response.status === 404) throw new Error("The repository is not publicly readable yet. The no-login app needs public read access to list editions and fetch Constitution files.");
-        if (response.status === 403 || response.status === 429) throw new Error("GitHub temporarily refused the edition-list request. Wait a little, then try again.");
-        if (!response.ok) throw new Error(`Could not list Constitution edition tags (GitHub returned ${response.status}).`);
+        if (response.status === 404) throw new Error("The repository is not publicly readable yet. The no-login app needs public read access to list versions and fetch Constitution files.");
+        if (response.status === 403 || response.status === 429) throw new Error("GitHub temporarily refused the version-list request. Wait a little, then try again.");
+        if (!response.ok) throw new Error(`Could not list Constitution version tags (GitHub returned ${response.status}).`);
         const pageTags = await response.json();
         tags.push(...pageTags);
         if (pageTags.length < 100) break;
@@ -471,19 +499,18 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           editionSelect.add(new Option(`ccc-v${tag.version} — Constitution Version ${tag.version}`, String(tag.version)));
         });
         if (editionTags.size === 0) {
-          editionSelect.add(new Option("No numbered editions recorded yet", "none"));
+          editionSelect.add(new Option("No numbered versions recorded yet", "none"));
           editionSelect.options[0].disabled = true;
         }
         editionSelect.add(new Option("Current working draft (main)", "current"));
         editionSelect.value = "current";
         editionSelect.disabled = false;
         assembleButton.disabled = false;
-        setStatus(editionTags.size
-          ? `Found ${editionTags.size} numbered Constitution edition${editionTags.size === 1 ? "" : "s"}, plus the current working draft.`
-          : "No numbered Constitution editions have been recorded yet. You can still assemble the current working draft.");
+        // The Version list shows what is available, so the status is cleared.
+        setStatus("");
       } catch (error) {
-        editionSelect.replaceChildren(new Option("Could not load editions", "error"));
-        setStatus(error instanceof Error ? error.message : "Could not load the edition list.", "error");
+        editionSelect.replaceChildren(new Option("Could not load versions", "error"));
+        setStatus(error instanceof Error ? error.message : "Could not load the version list.", "error");
       }
     }
 
@@ -574,25 +601,49 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       return paths[0] ?? null;
     }
 
-    // Renders a Rationale document. It stands alone, so its links are shown as
-    // plain text. Images are read from the same commit. Parsed in an inert
-    // document so nothing loads early.
-    async function renderRationale(path, markdown, sha) {
+    // Prepares a Rationale document's Markdown: each image is read from the same
+    // commit and embedded as a data URI, so the document needs nothing else, and
+    // each link becomes its text, because the document stands alone.
+    async function prepareRationale(path, markdown, sha) {
+      const imagePattern = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+      for (const [, , src] of markdown.matchAll(imagePattern)) {
+        const imagePath = resolveRepoPath(path, src);
+        if (rationaleImages.has(imagePath)) continue;
+        const type = IMAGE_TYPES[imagePath.split(".").pop().toLowerCase()];
+        if (!type) throw new Error(`The image ${imagePath} in ${path} is not an SVG, PNG, JPEG, GIF or WebP file.`);
+        const response = await fetchFromGitHub(`${RAW_ROOT}/${sha}/${imagePath.split("/").map(encodeURIComponent).join("/")}`, imagePath);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        let binary = "";
+        for (let start = 0; start < bytes.length; start += 0x8000) binary += String.fromCharCode(...bytes.subarray(start, start + 0x8000));
+        // GitHub serves SVG as plain text, so the image is given its real type here.
+        rationaleImages.set(imagePath, `data:${type};base64,${btoa(binary)}`);
+      }
+      return markdown
+        .replace(imagePattern, (_, alt, src) => `![${alt}](${rationaleImages.get(resolveRepoPath(path, src))})`)
+        .replace(/(?<!!)\[([^\]]+)\]\([^)]*\)/g, "$1");
+    }
+
+    // Renders prepared Rationale Markdown. A bare web address that Markdown would
+    // turn into a link is shown as text too. Every image must be one embedded by
+    // prepareRationale, written in Markdown image syntax.
+    function renderRationaleHtml(markdown, html = marked.parse(markdown, { gfm: true, breaks: false })) {
       const page = document.implementation.createHTMLDocument("");
-      page.body.innerHTML = DOMPurify.sanitize(marked.parse(markdown, { gfm: true, breaks: false }), RATIONALE_SANITIZE_OPTIONS);
+      page.body.innerHTML = DOMPurify.sanitize(html, RATIONALE_SANITIZE_OPTIONS);
       for (const link of page.querySelectorAll("a")) link.replaceWith(...link.childNodes);
       for (const image of page.querySelectorAll("img")) {
-        const imagePath = resolveRepoPath(path, image.getAttribute("src") ?? "");
-        if (!rationaleImages.has(imagePath)) {
-          const type = IMAGE_TYPES[imagePath.split(".").pop().toLowerCase()];
-          if (!type) throw new Error(`The image ${imagePath} in ${path} is not an SVG, PNG, JPEG, GIF or WebP file.`);
-          const response = await fetchFromGitHub(`${RAW_ROOT}/${sha}/${imagePath.split("/").map(encodeURIComponent).join("/")}`, imagePath);
-          // GitHub serves SVG as plain text, so the image is given its real type here.
-          rationaleImages.set(imagePath, URL.createObjectURL(new Blob([await response.arrayBuffer()], { type })));
+        if (!image.getAttribute("src")?.startsWith("data:")) {
+          throw new Error(`The image “${image.getAttribute("src")}” in the Constitutional Rationale is not written as a Markdown image.`);
         }
-        image.setAttribute("src", rationaleImages.get(imagePath));
       }
       return page.body.innerHTML;
+    }
+
+    // The document's own "# " title, and the rest of it with its headings moved
+    // down a level so it fits under a chapter heading.
+    function splitRationaleTitle(path, markdown) {
+      const match = markdown.match(/^#\s+(.+?)\s*$/m);
+      if (!match) throw new Error(`${path} has no “# ” title, so it cannot be a chapter of the Constitutional Rationale.`);
+      return { title: match[1], body: shiftHeadings(markdown.slice(0, match.index) + markdown.slice(match.index + match[0].length), 1) };
     }
 
     function topicHeading(topicId, indexText, fallbackTitle) {
@@ -646,7 +697,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
 
     function readEditionTopics(markdown, version) {
       const heading = markdown.match(/^#\s+Constitution Version\s+(\d+)\s*$/im);
-      if (!heading || Number(heading[1]) !== version) throw new Error(`The edition record does not identify Constitution Version ${version}.`);
+      if (!heading || Number(heading[1]) !== version) throw new Error(`The version record does not identify Constitution Version ${version}.`);
       const sectionHeading = markdown.match(/^##\s+Topics\s*$/im);
       if (!sectionHeading || sectionHeading.index === undefined) throw new Error(`The Constitution Version ${version} record has no “Topics” list.`);
       const afterHeading = markdown.slice(sectionHeading.index + sectionHeading[0].length);
@@ -667,8 +718,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       const missing = mriIds.filter(id => !editionIds.includes(id));
       const unknown = editionIds.filter(id => !mriIds.includes(id));
       if (missing.length || unknown.length) {
-        const details = [missing.length ? `missing from the edition record: ${missing.join(", ")}` : "", unknown.length ? `not in the MRI: ${unknown.join(", ")}` : ""].filter(Boolean).join("; ");
-        throw new Error(`Constitution Version ${version} is not complete (${details}). Update the edition record and MRI before assembling it.`);
+        const details = [missing.length ? `missing from the version record: ${missing.join(", ")}` : "", unknown.length ? `not in the MRI: ${unknown.join(", ")}` : ""].filter(Boolean).join("; ");
+        throw new Error(`Constitution Version ${version} is not complete (${details}). Update the version record and MRI before assembling it.`);
       }
     }
 
@@ -694,13 +745,19 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       topicRationales.clear();
       rationaleMarkdown.clear();
       rationaleHtml.clear();
-      rationaleImages.forEach(url => URL.revokeObjectURL(url));
       rationaleImages.clear();
+      downloadName = "";
+      const documentKind = documentSelect.value;
+      // The output heading names the document being assembled; the choice is
+      // locked until it is done, so the heading stays true.
+      outputHeading.textContent = `${DOCUMENT_NAMES[documentKind]} output`;
+      documentSelect.disabled = true;
       setStatus("Preparing the selected Constitution source…");
 
       try {
-        const selectedVersion = editionSelect.value;
-        if (selectedVersion === "none" || selectedVersion === "error") throw new Error("Select an available edition before assembling.");
+        // There is one Rationale, so it is always assembled from main.
+        const selectedVersion = documentKind === "rationale" ? "current" : editionSelect.value;
+        if (selectedVersion === "none" || selectedVersion === "error") throw new Error("Select an available version before assembling.");
         const isNumberedEdition = selectedVersion !== "current";
         const version = isNumberedEdition ? Number(selectedVersion) : null;
         let source;
@@ -733,7 +790,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         let topicCount = 0;
         let clauseCount = 0;
 
-        // The bar counts Topics; within a Topic it moves as each clause is read.
+        // The bar counts Topics; for the Constitution it also moves within a Topic
+        // as each clause is read.
         assembleProgress.max = topics.length;
         assembleProgress.value = 0;
         assembleProgress.hidden = false;
@@ -744,16 +802,24 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           if (isNumberedEdition) {
             const versionLine = indexText.match(/^\*\*Topic version:\*\*\s*([^\s]+)\s*$/m);
             if (!versionLine || versionLine[1] !== `V${version}`) {
-              throw new Error(`${topic.id} does not contain a V${version} snapshot, so this Constitution edition is incomplete.`);
+              throw new Error(`${topic.id} does not contain a V${version} snapshot, so this Constitution version is incomplete.`);
             }
           }
-          const clausePaths = readClausePaths(topic.id, topic.indexPath, indexText);
-          const clauses = [];
           const rationalePath = readRationalePath(topic.id, topic.indexPath, indexText);
           if (rationalePath) {
             topicRationales.set(topic.id, rationalePath);
-            if (!rationaleMarkdown.has(rationalePath)) rationaleMarkdown.set(rationalePath, await fetchAtCommit(rationalePath, source.sha));
+            if (!rationaleMarkdown.has(rationalePath)) {
+              rationaleMarkdown.set(rationalePath, await prepareRationale(rationalePath, await fetchAtCommit(rationalePath, source.sha), source.sha));
+            }
           }
+          topicCount++;
+          if (documentKind === "rationale") {
+            assembleProgress.value = topicIndex + 1;
+            continue;
+          }
+
+          const clausePaths = readClausePaths(topic.id, topic.indexPath, indexText);
+          const clauses = [];
 
           for (const [clauseIndex, clausePath] of clausePaths.entries()) {
             const clauseText = await fetchAtCommit(clausePath, source.sha);
@@ -770,16 +836,71 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           }
 
           sections.push(`${topicHeading(topic.id, indexText, topic.title)}\n\n<!-- Topic snapshot: ${topic.snapshot}; index: ${topic.indexPath} -->\n\n${clauses.join("\n\n")}`);
-          topicCount++;
-        }
-
-        for (const [path, markdown] of rationaleMarkdown) {
-          setStatus(`Preparing the Constitutional Rationale in ${path}…`);
-          rationaleHtml.set(path, await renderRationale(path, markdown, source.sha));
         }
 
         const generatedAt = localTimestamp(new Date());
-        outputDate = generatedAt.slice(0, 10);
+        // Each detail line ends with two spaces, a Markdown line break.
+        const editionLine = `${isNumberedEdition ? `**Constitution version:** ${version}` : "**Constitution version:** Current working draft"}  `;
+        const sourceLine = `**Source:** \`${OWNER}/${REPOSITORY}\` at ${isNumberedEdition ? `tag \`${source.name}\`` : `branch \`${BRANCH}\``}, commit \`${source.sha}\`${source.committedAt ? ` (source commit dated ${source.committedAt})` : ""}  `;
+        downloadName = documentKind === "rationale"
+          ? `WPJS-rationale-${generatedAt.slice(0, 10)}.md`
+          : `WPJS-ccc-${isNumberedEdition ? `v${version}` : "working"}-${generatedAt.slice(0, 10)}.md`;
+        assembledSource = { ref: isNumberedEdition ? source.name : BRANCH, sha: source.sha };
+
+        if (documentKind === "rationale") {
+          setStatus("Reading the Design Principles…");
+          const principles = splitRationaleTitle(DESIGN_PRINCIPLES_PATH, await prepareRationale(DESIGN_PRINCIPLES_PATH, await fetchAtCommit(DESIGN_PRINCIPLES_PATH, source.sha), source.sha));
+          // Chapter 1 is the Design Principles; each Rationale document follows
+          // once, in the order its first Topic appears in the MRI.
+          // chapterHeadings: rationale path -> "Chapter N: its title", which the
+          // contents also shows against every Topic that links to it.
+          const chapterHeadings = new Map();
+          const chapters = [`## Chapter 1: Design Principles\n\n${principles.body}`];
+          for (const topic of topics) {
+            const path = topicRationales.get(topic.id);
+            if (!path || chapterHeadings.has(path)) continue;
+            const { title, body } = splitRationaleTitle(path, rationaleMarkdown.get(path));
+            chapterHeadings.set(path, `Chapter ${chapters.length + 1}: ${title}`);
+            chapters.push(`## ${chapterHeadings.get(path)}\n\n<!-- Source: ${path} at ${source.sha} -->\n\n${body}`);
+          }
+          const contents = topics.map(topic => {
+            const path = topicRationales.get(topic.id);
+            return `| ${topic.id} — ${topic.title} | ${path ? chapterHeadings.get(path) : "No Rationale yet"} |`;
+          });
+          compiledMarkdown = [
+            "# Western Cape Junior Squash Constitutional Rationale",
+            "",
+            "> The reasoning behind the Constitution: the project's Design Principles, then the Constitutional Rationale its Topics link to. It explains the Constitution; it is not part of it.",
+            "",
+            `**Assembled:** ${generatedAt}  `,
+            sourceLine,
+            `**Included:** ${chapters.length} chapters, covering ${topicRationales.size} of ${topicCount} Topics, in MRI order.`,
+            "",
+            "---",
+            "",
+            "## Contents",
+            "",
+            "| Topic | Rationale |",
+            "|---|---|",
+            "| — | Chapter 1: Design Principles |",
+            ...contents,
+            "",
+            "---",
+            "",
+            chapters.join("\n\n---\n\n"),
+            ""
+          ].join("\n");
+          rawMarkdown.value = compiledMarkdown;
+          renderedOutput.innerHTML = renderRationaleHtml(compiledMarkdown, renderSectionPreview(compiledMarkdown, /^## (Chapter \d+: .+)$/gm));
+          printOutput.innerHTML = renderRationaleHtml(compiledMarkdown);
+          sourceMeta.textContent = `Built from main at ${source.sha}. ${chapters.length} chapters covering ${topicRationales.size} of ${topicCount} Topics.`;
+          setStatus("Compilation complete. Review the preview or raw Markdown, then download it or print to PDF.", "success");
+          downloadButton.disabled = false;
+          printButton.disabled = false;
+          return;
+        }
+
+        for (const [path, markdown] of rationaleMarkdown) rationaleHtml.set(path, renderRationaleHtml(markdown));
         compiledMarkdown = [
           "# Western Cape Junior Squash Constitution",
           "",
@@ -787,9 +908,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
             ? `> Compilation of Constitution Version ${version}, assembled from its matching Topic snapshots. This file does not by itself mean that the Constitution has been formally approved or adopted.`
             : "> Working compilation of the latest Topic snapshots listed in the Master Record Index. This file does not by itself mean that the Constitution has been formally approved or adopted.",
           "",
-          isNumberedEdition ? `**Constitution edition:** Version ${version}` : "**Constitution edition:** Current working draft",
-          `**Assembled:** ${generatedAt}`,
-          `**Source:** \`${OWNER}/${REPOSITORY}\` at ${isNumberedEdition ? `tag \`${source.name}\`` : `branch \`${BRANCH}\``}, commit \`${source.sha}\`${source.committedAt ? ` (source commit dated ${source.committedAt})` : ""}`,
+          editionLine,
+          `**Assembled:** ${generatedAt}  `,
+          sourceLine,
           `**Included:** ${topicCount} Topics and ${clauseCount} clauses, in MRI order.`,
           "",
           "---",
@@ -799,9 +920,8 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         ].join("\n");
 
         assembledClauses = clauseRecords;
-        assembledSource = { ref: isNumberedEdition ? source.name : BRANCH, sha: source.sha };
         rawMarkdown.value = compiledMarkdown;
-        renderedOutput.innerHTML = DOMPurify.sanitize(renderTopicPreview(compiledMarkdown), SANITIZE_OPTIONS);
+        renderedOutput.innerHTML = DOMPurify.sanitize(renderSectionPreview(compiledMarkdown, /^## (T\d+ — .+)$/gm), SANITIZE_OPTIONS);
         addCommentButtons();
         addRationaleButtons();
         // A separate, fully expanded copy used only when printing, so the on-screen
@@ -826,6 +946,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       } finally {
         assembleProgress.hidden = true;
         assembleButton.disabled = false;
+        documentSelect.disabled = false;
       }
     }
 
@@ -835,9 +956,10 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       })[character]);
     }
 
-    function renderTopicPreview(markdown) {
-      const topicHeading = /^## (T\d+) — (.+)$/gm;
-      const matches = [...markdown.matchAll(topicHeading)];
+    // Each "## " section matched by sectionHeading (one capture: its title)
+    // becomes an expandable group; anything before the first stays open.
+    function renderSectionPreview(markdown, sectionHeading) {
+      const matches = [...markdown.matchAll(sectionHeading)];
       if (!matches.length) return marked.parse(markdown, { gfm: true, breaks: false });
 
       const html = [marked.parse(markdown.slice(0, matches[0].index), { gfm: true, breaks: false })];
@@ -845,7 +967,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
         const bodyStart = match.index + match[0].length;
         const bodyEnd = index + 1 < matches.length ? matches[index + 1].index : markdown.length;
         const body = markdown.slice(bodyStart, bodyEnd).replace(/\s*---\s*$/, "").trim();
-        const title = escapeHtml(match[1] + " — " + match[2].trim());
+        const title = escapeHtml(match[1].trim());
         const content = marked.parse(body, { gfm: true, breaks: false });
         html.push('<details class="topic-group"><summary class="topic-summary"><span role="heading" aria-level="2">' + title + '</span></summary><div class="topic-content">' + content + '</div></details>');
       });
@@ -1109,7 +1231,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       }
 
       const discussion = discussions.get(clause.key);
-      threadNote.textContent = "Comments follow the clause through every edition; each shows the edition it was made on.";
+      threadNote.textContent = "Comments follow the clause through every version; each shows the version it was made on.";
       try {
         if (!discussion.comments) {
           threadStatus.textContent = "Reading the approved comments from the GitHub repository…";
@@ -1252,8 +1374,7 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      const editionName = editionSelect.value === "current" ? "working" : `v${editionSelect.value}`;
-      link.download = `WPJS-ccc-${editionName}-${outputDate || "latest"}.md`;
+      link.download = downloadName;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -1283,6 +1404,15 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
       });
     }
 
+    // The Rationale is always assembled from main, so Version is hidden for it.
+    // A browser may restore the Document choice on reload, so this also runs at
+    // load. Until something is assembled, the output heading follows the choice.
+    function showEditionChoice() {
+      editionChoice.hidden = documentSelect.value === "rationale";
+      if (!compiledMarkdown) outputHeading.textContent = `${DOCUMENT_NAMES[documentSelect.value]} output`;
+    }
+    documentSelect.addEventListener("change", showEditionChoice);
+    showEditionChoice();
     assembleButton.addEventListener("click", assemble);
     downloadButton.addEventListener("click", downloadMarkdown);
     printButton.addEventListener("click", () => {
