@@ -853,7 +853,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
           // Chapter 1 is the Design Principles; each Rationale document follows
           // once, in the order its first Topic appears in the MRI.
           // chapterHeadings: rationale path -> "Chapter N: its title", which the
-          // contents also shows against every Topic that links to it.
+          // contents also shows against every Topic that links to it. Topics
+          // without a Rationale are listed in a closing chapter, left out when
+          // every Topic has one.
           const chapterHeadings = new Map();
           const chapters = [`## Chapter 1: Design Principles\n\n${principles.body}`];
           for (const topic of topics) {
@@ -863,10 +865,15 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
             chapterHeadings.set(path, `Chapter ${chapters.length + 1}: ${title}`);
             chapters.push(`## ${chapterHeadings.get(path)}\n\n<!-- Source: ${path} at ${source.sha} -->\n\n${body}`);
           }
-          const contents = topics.map(topic => {
-            const path = topicRationales.get(topic.id);
-            return `| ${topic.id} — ${topic.title} | ${path ? chapterHeadings.get(path) : "No Rationale yet"} |`;
-          });
+          const contents = topics
+            .filter(topic => topicRationales.has(topic.id))
+            .map(topic => `| ${chapterHeadings.get(topicRationales.get(topic.id))} | ${topic.id} — ${topic.title} |`);
+          const uncovered = topics.filter(topic => !topicRationales.has(topic.id));
+          if (uncovered.length) {
+            const heading = `Chapter ${chapters.length + 1}: Topics without a Rationale`;
+            chapters.push(`## ${heading}\n\n${uncovered.map(topic => `- ${topic.id} — ${topic.title}`).join("\n")}`);
+            contents.push(`| ${heading} | |`);
+          }
           compiledMarkdown = [
             "# Western Cape Junior Squash Constitutional Rationale",
             "",
@@ -880,9 +887,9 @@ function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof
             "",
             "## Contents",
             "",
-            "| Topic | Rationale |",
+            "| Rationale | Topic |",
             "|---|---|",
-            "| — | Chapter 1: Design Principles |",
+            "| Chapter 1: Design Principles | |",
             ...contents,
             "",
             "---",
